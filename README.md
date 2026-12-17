@@ -4,25 +4,6 @@ Este instalador permite que qualquer produtor grave o firmware do **Datalogger**
 
 ---
 
-## 📁 Estrutura de Pastas para Publicação (GitHub Pages)
-
-Você **não** precisa colocar seus códigos-fonte (`.ino`, `.h`) no repositório público. Basta publicar apenas o conteúdo desta pasta `WebFlasher/` — **e não precisa renomear os arquivos exportados pela Arduino IDE**:
-
-```text
-WebFlasher/
-├── index.html
-└── firmware/
-    ├── manifest.json
-    ├── esp32/
-    │   ├── Datalogger_V_2_7_0.ino.bootloader.bin   (gravado em 0x1000)
-    │   ├── boot_app0.bin                           (gravado em 0xE000)
-    │   └── Datalogger_V_2_7_0.ino.bin              (gravado em 0x10000)
-    └── esp32s3/
-        ├── Datalogger_V_2_7_0.ino.bootloader.bin   (gravado em 0x0)
-        ├── boot_app0.bin                           (gravado em 0xE000)
-        └── Datalogger_V_2_7_0.ino.bin              (gravado em 0x10000)
-```
-
 *(Nota: Não é necessário subir `partitions.bin` — o próprio `index.html` gera o `partitions.bin` válido com MD5 em tempo real no navegador e grava em `0x8000`.)*
 
 ---
