@@ -7,17 +7,17 @@
   <title>Instalador Web — AgroERP Datalogger</title>
   <style>
     :root {
-      --bg: #0b1220;
-      --card: #121c2e;
-      --card-2: #18253d;
-      --border: #263654;
-      --text: #e6edf7;
-      --muted: #93a4bf;
-      --accent: #10b981;
-      --accent-hover: #059669;
-      --blue: #3b82f6;
-      --warn: #f59e0b;
-      --danger: #ef4444;
+      --bg: #d9ece8;
+      --card: #ffffff;
+      --card-2: #f1f7f5;
+      --border: #b7d5cd;
+      --text: #0f172a;
+      --muted: #334155;
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+      --blue: #15803d;
+      --warn: #b45309;
+      --danger: #dc2626;
     }
 
     * {
@@ -27,7 +27,7 @@
     body {
       margin: 0;
       font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #14223a 0%, var(--bg) 65%);
+      background: linear-gradient(180deg, #cbe7e2 0%, var(--bg) 100%);
       color: var(--text);
       min-height: 100vh;
       padding: 24px 16px 48px;
@@ -57,13 +57,13 @@
 
     .badge-ver {
       display: inline-block;
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 10px;
     }
 
@@ -82,15 +82,15 @@
     }
 
     .alert-danger {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fecaca;
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
     }
 
     .alert-warn {
-      background: rgba(245, 158, 11, 0.12);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fde68a;
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
     }
 
     .card {
@@ -99,7 +99,7 @@
       border-radius: 14px;
       padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
     }
 
     .step-title {
@@ -194,12 +194,12 @@
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: #2563eb;
+      background: var(--accent-hover);
     }
 
     .btn-success {
       background: var(--accent);
-      color: #052e16;
+      color: #ffffff;
       width: 100%;
       padding: 14px;
       font-size: 1.05rem;
@@ -217,7 +217,7 @@
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: #223352;
+      background: #e2efeb;
     }
 
     .info-pills {
@@ -236,7 +236,7 @@
     }
 
     .pill strong {
-      color: #34d399;
+      color: #15803d;
     }
 
     .flash-bar {
@@ -244,7 +244,7 @@
       border-radius: 8px;
       overflow: hidden;
       display: flex;
-      background: #0d1524;
+      background: #e2efeb;
       border: 1px solid var(--border);
       margin: 12px 0 8px;
     }
@@ -297,20 +297,20 @@
     }
 
     .csv-preview {
-      background: #090f1a;
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
       font-family: Consolas, Monaco, monospace;
       font-size: 0.8rem;
-      color: #93c5fd;
+      color: #0f172a;
       white-space: pre;
       overflow-x: auto;
       margin-top: 10px;
     }
 
     .progress-wrap {
-      background: #090f1a;
+      background: #e2efeb;
       border: 1px solid var(--border);
       border-radius: 999px;
       height: 16px;
@@ -321,7 +321,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #3b82f6, #10b981);
+      background: linear-gradient(90deg, #16a34a, #22c55e);
       transition: width 0.12s linear;
     }
 
@@ -357,7 +357,7 @@
 
     details {
       margin-top: 10px;
-      background: rgba(255, 255, 255, 0.02);
+      background: #f8fbfa;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
@@ -366,8 +366,8 @@
     summary {
       cursor: pointer;
       font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
+      color: #1e293b;
     }
 
     .preset-btns {
@@ -387,65 +387,14 @@
     }
 
     .preset-btn.active {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: var(--accent);
-      color: #34d399;
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
     }
 
-    /* Janela Flutuante Arrastável do Serial Monitor */
-    .serial-float {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      width: 640px;
-      height: 440px;
-      min-width: 340px;
-      min-height: 260px;
-      max-width: 96vw;
-      max-height: 90vh;
-      background: #0d1524;
-      border: 1px solid #334a70;
-      border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      display: none;
-      flex-direction: column;
-      resize: both;
-      overflow: hidden;
-      z-index: 9999;
-    }
-    .serial-float.open { display: flex; }
-    .serial-float-header {
-      background: #16233a;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: move;
-      user-select: none;
-      border-bottom: 1px solid var(--border);
-    }
-    .serial-float-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .serial-status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #64748b;
-      display: inline-block;
-    }
-    .serial-status-dot.on {
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981;
-    }
     .serial-toolbar {
       padding: 8px 12px;
-      background: #111b2e;
+      background: #f1f7f5;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -462,12 +411,12 @@
       font-size: 0.8rem;
       border-radius: 7px;
     }
-    pre#serialMonOutput {
+    #serialMonOutput {
       flex: 1;
       margin: 0;
       padding: 12px;
       background: #060a12;
-      color: #a7f3d0;
+      color: #00ff66;
       font-family: Consolas, Monaco, monospace;
       font-size: 0.82rem;
       line-height: 1.4;
@@ -475,9 +424,12 @@
       white-space: pre-wrap;
       word-break: break-word;
     }
+    .mon-line { min-height: 1.2em; }
+    .mon-ts { display: none; color: #64748b; user-select: none; }
+    .show-ts .mon-ts { display: inline; }
     .serial-input-bar {
       padding: 8px 12px;
-      background: #111b2e;
+      background: #f1f7f5;
       border-top: 1px solid var(--border);
       display: flex;
       gap: 8px;
@@ -487,16 +439,43 @@
       padding: 7px 10px;
       font-size: 0.85rem;
     }
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mode-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .mode-btn.active {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #16a34a;
+      box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.25);
+    }
+    .mode-btn.active-flasher {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #16a34a;
+      box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.25);
+    }
   </style>
 </head>
 
 <body>
   <div class="container">
     <header>
-      <div class="badge-ver" id="appVersionBadge">AgroERP Datalogger • Gravador Web USB</div>
-      <h1>🌱 Instalador Oficial do Datalogger</h1>
-      <p>Conecte a placa ESP32 via cabo USB, escolha o tamanho da memória de dados e grave sem precisar instalar
-        programas.</p>
+      <div class="badge-ver" id="appVersionBadge">AgroERP • Gravador Web USB &amp; Serial Monitor</div>
+      <h1>⚡ Gravador Web &amp; Serial Monitor ESP32</h1>
+      <p>Compatível com o Datalogger e qualquer outro projeto <strong>ESP32 / ESP32-S3</strong> compilado na Arduino IDE.</p>
     </header>
 
     <div id="browserAlert" class="alert alert-danger">
@@ -508,13 +487,70 @@
 
     <div id="missingBinAlert" class="alert alert-warn"></div>
 
+    <!-- CONEXÃO INICIAL USB (SEMPRE PRIMEIRO - COMPACTO EM 1 LINHA) -->
+    <section class="card" id="usbGateCard" style="padding: 14px 18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span class="step-num">🔌</span>
+          <strong id="usbGateTitle" style="font-size:1rem;">Conexão com a Placa ESP32</strong>
+          <span id="usbGateStatus" style="font-size:0.86rem; color:var(--muted);"></span>
+        </div>
+        <div class="row">
+          <button type="button" id="btnUsbConnect" class="btn-primary" style="padding:8px 14px; font-size:0.88rem;">🔌 Conectar Placa USB</button>
+          <button type="button" id="btnUsbDisconnect" class="btn-secondary" style="display:none; padding:8px 14px; font-size:0.88rem;">🔌 Desconectar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELETOR DE MODO (APARECE APÓS CONECTAR) -->
+    <div id="modeSwitcher" class="mode-switcher" style="display:none;">
+      <button type="button" id="btnModeMonitor" class="mode-btn">📟 Serial Monitor</button>
+      <button type="button" id="btnModeFlasher" class="mode-btn">⚡ Gravador de Firmware (Flasher)</button>
+    </div>
+
+    <!-- MODO: SERIAL MONITOR -->
+    <section id="monitorMainSection" class="card" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 class="step-title" style="margin:0;"><span class="step-num" style="background:var(--accent); color:#ffffff;">📟</span> Serial Monitor — Datalogger</h2>
+        <button type="button" id="btnOpenPopupWin" class="btn-primary" style="padding:7px 12px; font-size:0.82rem;">🪟 Abrir em Nova Janela</button>
+      </div>
+      <div id="serialMonBody" style="display:flex; flex-direction:column; border:1px solid var(--border); border-radius:10px; overflow:hidden;">
+        <div class="serial-toolbar">
+          <select id="serialMonBaud" title="Baud Rate do Serial Monitor">
+            <option value="9600" selected>9600 bps (Padrão)</option>
+            <option value="115200">115200 bps (Boot)</option>
+            <option value="74880">74880 bps</option>
+            <option value="230400">230400 bps</option>
+            <option value="921600">921600 bps</option>
+          </select>
+          <button type="button" id="btnMonToggle" class="btn-primary">▶ Conectar</button>
+          <button type="button" id="btnMonReset" class="btn-secondary" disabled title="Reinicia o ESP32 para ver o boot desde o início">🔄 Reset ESP</button>
+          <button type="button" id="btnMonClear" class="btn-secondary">🧹 Limpar</button>
+          <button type="button" id="btnMonSave" class="btn-secondary">💾 Salvar .txt</button>
+          <label style="display:inline-flex; align-items:center; gap:5px; margin:0 0 0 auto; font-size:0.8rem; cursor:pointer;">
+            <input type="checkbox" id="chkMonTs" style="width:auto;" /> 🕒 Hora
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem; cursor:pointer;">
+            <input type="checkbox" id="chkMonScroll" checked style="width:auto;" /> Auto-rolar
+          </label>
+        </div>
+        <div id="serialMonOutput" style="min-height:280px; max-height:460px;"></div>
+        <div class="serial-input-bar">
+          <input type="text" id="serialMonInput" placeholder="Enviar comando para a placa (Enter)..." disabled />
+          <button type="button" id="btnMonSend" class="btn-primary" style="padding:7px 14px; font-size:0.84rem;" disabled>Enviar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODO: GRAVADOR DE FIRMWARE -->
+    <div id="flasherSection" style="display:none;">
+
     <!-- PASSO 1 -->
     <section class="card">
-      <h2 class="step-title"><span class="step-num">1</span> Conectar à Placa ESP32</h2>
+      <h2 class="step-title"><span class="step-num">1</span> Chip Detectado &amp; Arquivos (.bin)</h2>
       <div class="row">
-        <button id="btnConnect" class="btn-primary">🔌 Conectar Placa USB</button>
-        <button id="btnDisconnect" class="btn-secondary" disabled>Desconectar</button>
-        <button id="btnOpenMonitor" type="button" class="btn-secondary">📟 Serial Monitor</button>
+        <button id="btnConnect" class="btn-secondary" style="padding:8px 12px; font-size:0.84rem;">🔄 Redetectar Chip / Modo Gravação</button>
+        <button id="btnOpenMonitor" type="button" class="btn-secondary" style="padding:8px 12px; font-size:0.84rem;">🪟 Serial Monitor (Nova Janela)</button>
       </div>
 
       <div class="info-pills" id="devicePills" style="display:none;">
@@ -534,31 +570,68 @@
         <div>
           <label for="baudSelect">Velocidade de Gravação (Baud Rate)</label>
           <select id="baudSelect">
-            <option value="460800" selected>460800 bps (Recomendado)</option>
-            <option value="921600">921600 bps (Mais rápido)</option>
+            <option value="921600" selected>921600 bps (Padrão / Mais rápido)</option>
+            <option value="460800">460800 bps (Intermediário)</option>
             <option value="115200">115200 bps (Modo seguro p/ cabos longos)</option>
           </select>
         </div>
       </div>
 
-      <details>
-        <summary>🛠️ Modo Avançado: Carregar arquivos .bin direto do meu computador (opcional)</summary>
-        <div style="margin-top: 10px; font-size: 0.84rem; color: var(--muted);">
-          Se deixar em branco, o instalador baixa automaticamente os binários oficiais hospedados junto a esta página.
-          Você pode selecionar <strong>vários arquivos de uma vez</strong> direto da pasta <code>build/</code> (ex:
-          <code>*.ino.bootloader.bin</code>, <code>boot_app0.bin</code> e <code>*.ino.bin</code>) ou um único
-          <code>*.merged.bin</code> — o instalador identifica cada arquivo pelo nome automaticamente.
+      <div style="margin-top: 14px;">
+        <label>Modo de Gravação</label>
+        <div class="mode-switcher" style="margin-bottom: 10px;">
+          <button type="button" id="btnFlashSimple" class="mode-btn active" style="padding:9px 12px; font-size:0.88rem;">🟢 Modo Simples (1 arquivo .merged.bin)</button>
+          <button type="button" id="btnFlashAdvanced" class="mode-btn" style="padding:9px 12px; font-size:0.88rem;">🛠️ Modo Avançado (3 arquivos + Partição)</button>
         </div>
+        <details style="margin-bottom: 10px;">
+          <summary>❓ Qual a diferença entre Modo Simples e Modo Avançado?</summary>
+          <div style="margin-top: 8px; font-size: 0.83rem; color: var(--muted); line-height: 1.5;">
+            <ul style="margin: 4px 0 0 18px; padding: 0;">
+              <li><strong>Modo Simples (1 arquivo):</strong> Você escolhe apenas o arquivo <code>*.merged.bin</code>. Ele já vem completo (bootloader + tabela de partições + firmware) e é gravado direto em <code>0x0</code>, sem precisar configurar memória.</li>
+              <li><strong>Modo Avançado (3 arquivos):</strong> Você escolhe <code>*.ino.bootloader.bin</code>, <code>boot_app0.bin</code> e <code>*.ino.bin</code> separados. Permite ajustar o tamanho do <strong>LittleFS</strong> na hora (gerando uma nova tabela de partições em <code>0x8000</code>).</li>
+            </ul>
+          </div>
+        </details>
+        <details style="margin-bottom: 10px;">
+          <summary>📦 Como gerar os arquivos .bin na Arduino IDE?</summary>
+          <div style="margin-top: 8px; font-size: 0.83rem; color: var(--muted); line-height: 1.55;">
+            <ol style="margin: 4px 0 0 18px; padding: 0;">
+              <li>Abra o projeto (ex: <code>Datalogger_V_2_7_0.ino</code> ou qualquer outro código ESP32) na <strong>Arduino IDE</strong>.</li>
+              <li>Em <strong>Ferramentas → Placa</strong>, escolha o modelo correto (<strong>ESP32 Dev Module</strong> ou <strong>ESP32S3 Dev Module</strong>).</li>
+              <li>No menu superior, clique em <strong>Rascunho (Sketch) → Exportar Binário Compilado</strong> (<code>Ctrl + Alt + S</code>).</li>
+              <li>Ao terminar, abra a pasta <code>build/</code> gerada dentro da pasta do seu código:
+                <ul style="margin: 4px 0 0 16px;">
+                  <li><strong>Modo Simples:</strong> selecione apenas o arquivo <code>*.ino.merged.bin</code>.</li>
+                  <li><strong>Modo Avançado:</strong> selecione os 3 arquivos juntos (<code>*.ino.bootloader.bin</code>, <code>boot_app0.bin</code> e <code>*.ino.bin</code>).</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div id="boxSimpleMerged" style="padding: 12px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px;">
+        <label for="fileSimpleMerged">📁 Selecionar arquivo único (*.merged.bin)</label>
+        <input type="file" id="fileSimpleMerged" accept=".bin" />
         <div style="margin-top: 10px;">
-          <label for="fileCustomBins">Selecionar arquivo(s) .bin locais</label>
-          <input type="file" id="fileCustomBins" accept=".bin" multiple />
-          <div id="customBinsSummary" style="margin-top: 6px; font-size: 0.82rem; color: #93c5fd;"></div>
+          <label for="urlSimpleMerged">🌐 Ou cole o link direto do GitHub (Raw / Blob) para baixar automaticamente:</label>
+          <input type="text" id="urlSimpleMerged" placeholder="https://raw.githubusercontent.com/.../Datalogger_V_2_7_0.ino.merged.bin" />
         </div>
-      </details>
+        <div id="simpleMergedSummary" style="margin-top: 6px; font-size: 0.82rem; color: #15803d; font-weight: 600;">Escolha um arquivo .merged.bin ou cole um link acima para liberar a gravação.</div>
+      </div>
+
+      <div id="boxAdvancedBins" style="display:none; padding: 12px; background: #eff6ff; border: 1px solid #93c5fd; border-radius: 10px;">
+        <label for="fileCustomBins">📁 Selecionar os 3 arquivos .bin da pasta build/</label>
+        <div style="margin-bottom: 8px; font-size: 0.82rem; color: var(--muted);">
+          Selecione juntos: <code>*.ino.bootloader.bin</code>, <code>boot_app0.bin</code> e <code>*.ino.bin</code>.
+        </div>
+        <input type="file" id="fileCustomBins" accept=".bin" multiple />
+        <div id="customBinsSummary" style="margin-top: 6px; font-size: 0.82rem; color: #1d4ed8; font-weight: 600;"></div>
+      </div>
     </section>
 
-    <!-- PASSO 2 -->
-    <section class="card" id="partitionCard">
+    <!-- PASSO 2 (APENAS NO MODO AVANÇADO) -->
+    <section class="card" id="partitionCard" style="display:none;">
       <h2 class="step-title"><span class="step-num">2</span> Memória de Dados (LittleFS) & Tabela de Partições</h2>
       <div class="grid-2">
         <div>
@@ -572,6 +645,7 @@
         <div>
           <label for="appSizeSelect">Espaço reservado para o Firmware (app0)</label>
           <select id="appSizeSelect">
+            <option value="auto" id="optAppAuto">Automático pelo .ino.bin (mínimo + folga)</option>
             <option value="2048" selected>2,0 MB (Padrão atual — folga p/ futuras versões)</option>
             <option value="1664">1,62 MB (Compacto — libera mais LittleFS em placa 4 MB)</option>
           </select>
@@ -585,6 +659,7 @@
             <input type="number" id="fsSizeMb" step="0.01" min="0.25" value="1.9375" />
           </div>
           <div class="preset-btns" id="presetBtns">
+            <button type="button" id="btnMaxFs" class="preset-btn" style="border-color:var(--accent); color:#15803d; font-weight:700;">✨ Máximo (0 KB livre)</button>
             <button type="button" class="preset-btn" data-mb="1.0">1 MB</button>
             <button type="button" class="preset-btn" data-mb="1.5">1,5 MB</button>
             <button type="button" class="preset-btn active" data-mb="1.9375">1,94 MB (Padrão)</button>
@@ -613,8 +688,8 @@
       </div>
       <div id="partitionError" class="alert alert-danger" style="margin-top: 10px; margin-bottom: 0;"></div>
 
-      <details open style="margin-top: 12px;">
-        <summary>💡 Como funciona a memória do Datalogger? (Leia antes de alterar)</summary>
+      <details style="margin-top: 12px;">
+        <summary>💡 Como funciona a memória do Datalogger? (Clique para abrir)</summary>
         <div style="margin-top: 8px; font-size: 0.84rem; color: var(--muted); line-height: 1.5;">
           <ul style="margin: 4px 0 0 18px; padding: 0;">
             <li><strong>Memória de Dados (LittleFS):</strong> É o espaço interno onde o Datalogger salva as
@@ -646,7 +721,7 @@
 
     <!-- PASSO 3 -->
     <section class="card">
-      <h2 class="step-title"><span class="step-num">3</span> Gravar Firmware no Datalogger</h2>
+      <h2 class="step-title"><span class="step-num" id="flashStepNum">2</span> Gravar Firmware no Datalogger</h2>
       <label class="check-row">
         <input type="checkbox" id="chkErase" />
         <span>Apagar toda a memória Flash antes de gravar (recomendado na 1ª instalação ou ao trocar tamanho da
@@ -668,39 +743,6 @@
         <button type="button" id="btnOpenMonitorPost" class="btn-secondary">📟 Abrir Serial Monitor (ver boot / logs do Datalogger)</button>
       </div>
     </section>
-  </div>
-
-  <!-- JANELA FLUTUANTE ARRASTÁVEL DO SERIAL MONITOR -->
-  <div id="serialFloat" class="serial-float">
-    <div id="serialFloatHeader" class="serial-float-header">
-      <div class="serial-float-title">
-        <span id="serialStatusDot" class="serial-status-dot"></span>
-        <span>📟 Serial Monitor — Datalogger</span>
-      </div>
-      <button type="button" id="btnCloseMonitor" class="btn-secondary" style="padding:4px 10px; font-size:0.8rem;">✕ Fechar</button>
-    </div>
-    <div class="serial-toolbar">
-      <select id="serialMonBaud" title="Baud Rate do Serial Monitor">
-        <option value="115200" selected>115200 bps</option>
-        <option value="9600">9600 bps</option>
-        <option value="74880">74880 bps</option>
-        <option value="230400">230400 bps</option>
-        <option value="921600">921600 bps</option>
-      </select>
-      <button type="button" id="btnMonConnect" class="btn-primary">▶ Conectar Monitor</button>
-      <button type="button" id="btnMonStop" class="btn-secondary" disabled>⏹ Parar</button>
-      <button type="button" id="btnMonReset" class="btn-secondary" disabled title="Reinicia o ESP32 para ver o boot desde o início">🔄 Reset ESP</button>
-      <button type="button" id="btnMonClear" class="btn-secondary">🧹 Limpar</button>
-      <button type="button" id="btnMonSave" class="btn-secondary">💾 Salvar .txt</button>
-      <label style="display:inline-flex; align-items:center; gap:5px; margin:0 0 0 auto; font-size:0.8rem; cursor:pointer;">
-        <input type="checkbox" id="chkMonScroll" checked style="width:auto;" /> Auto-rolar
-      </label>
-    </div>
-    <pre id="serialMonOutput">Clique em "▶ Conectar Monitor" para ler os logs da placa (115200 bps).
-Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo canto inferior direito.</pre>
-    <div class="serial-input-bar">
-      <input type="text" id="serialMonInput" placeholder="Enviar comando para a placa (Enter)..." disabled />
-      <button type="button" id="btnMonSend" class="btn-primary" style="padding:7px 14px; font-size:0.84rem;" disabled>Enviar</button>
     </div>
   </div>
 
@@ -851,8 +893,12 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
       browserAlert: document.getElementById("browserAlert"),
       missingBinAlert: document.getElementById("missingBinAlert"),
       appVersionBadge: document.getElementById("appVersionBadge"),
+      btnUsbConnect: document.getElementById("btnUsbConnect"),
+      btnUsbDisconnect: document.getElementById("btnUsbDisconnect"),
+      usbGateStatus: document.getElementById("usbGateStatus"),
+      modeSwitcher: document.getElementById("modeSwitcher"),
       btnConnect: document.getElementById("btnConnect"),
-      btnDisconnect: document.getElementById("btnDisconnect"),
+      btnOpenPopupWin: document.getElementById("btnOpenPopupWin"),
       btnFlash: document.getElementById("btnFlash"),
       devicePills: document.getElementById("devicePills"),
       lblChip: document.getElementById("lblChip"),
@@ -860,6 +906,14 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
       lblProfile: document.getElementById("lblProfile"),
       boardSelect: document.getElementById("boardSelect"),
       baudSelect: document.getElementById("baudSelect"),
+      btnFlashSimple: document.getElementById("btnFlashSimple"),
+      btnFlashAdvanced: document.getElementById("btnFlashAdvanced"),
+      boxSimpleMerged: document.getElementById("boxSimpleMerged"),
+      boxAdvancedBins: document.getElementById("boxAdvancedBins"),
+      fileSimpleMerged: document.getElementById("fileSimpleMerged"),
+      urlSimpleMerged: document.getElementById("urlSimpleMerged"),
+      simpleMergedSummary: document.getElementById("simpleMergedSummary"),
+      flashStepNum: document.getElementById("flashStepNum"),
       fileCustomBins: document.getElementById("fileCustomBins"),
       customBinsSummary: document.getElementById("customBinsSummary"),
       partitionCard: document.getElementById("partitionCard"),
@@ -893,6 +947,7 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
 
     if (!("serial" in navigator) || !window.isSecureContext) {
       el.browserAlert.classList.add("show");
+      el.btnUsbConnect.disabled = true;
       el.btnConnect.disabled = true;
     }
 
@@ -912,9 +967,41 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
       }
     }
 
+    let flashPackagingMode = "simple"; // "simple" (.merged.bin) | "advanced" (3 arquivos + partição)
+
+    function setFlashPackagingMode(mode) {
+      flashPackagingMode = mode;
+      const isSimple = mode === "simple";
+      el.btnFlashSimple.className = isSimple ? "mode-btn active" : "mode-btn";
+      el.btnFlashAdvanced.className = isSimple ? "mode-btn" : "mode-btn active-flasher";
+      el.boxSimpleMerged.style.display = isSimple ? "block" : "none";
+      el.boxAdvancedBins.style.display = isSimple ? "none" : "block";
+      el.partitionCard.style.display = isSimple ? "none" : "block";
+      el.flashStepNum.textContent = isSimple ? "2" : "3";
+      refreshPartitionUI();
+    }
+
+    el.btnFlashSimple.addEventListener("click", () => setFlashPackagingMode("simple"));
+    el.btnFlashAdvanced.addEventListener("click", () => setFlashPackagingMode("advanced"));
+
+    function normalizeGithubUrl(rawUrl) {
+      const u = (rawUrl || "").trim();
+      if (!u) return "";
+      const m = u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/(.+)$/i);
+      if (m) return `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`;
+      return u;
+    }
+
     function parseCustomFiles() {
+      if (flashPackagingMode === "simple") {
+        const f = el.fileSimpleMerged.files && el.fileSimpleMerged.files[0];
+        const url = normalizeGithubUrl(el.urlSimpleMerged.value);
+        if (f) return { hasFiles: true, isMerged: true, merged: f, mergedUrl: "" };
+        if (url && /^https?:\/\//i.test(url)) return { hasFiles: true, isMerged: true, merged: null, mergedUrl: url };
+        return { hasFiles: false, isMerged: true };
+      }
       const files = Array.from(el.fileCustomBins.files || []);
-      if (files.length === 0) return { hasFiles: false };
+      if (files.length === 0) return { hasFiles: false, isMerged: false };
       const merged = files.find((f) => f.name.toLowerCase().endsWith(".merged.bin"));
       if (merged) {
         return { hasFiles: true, isMerged: true, merged };
@@ -925,37 +1012,59 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
         const n = f.name.toLowerCase();
         return n.endsWith(".bin") && !n.includes("bootloader") && !n.includes("partitions") && !n.includes("merged") && !n.includes("_flashed") && n !== "boot_app0.bin";
       });
-      return { hasFiles: true, isMerged: false, bootloader, bootApp0, firmware };
+      const allThree = Boolean(bootloader && bootApp0 && firmware);
+      return { hasFiles: allThree, isMerged: false, bootloader, bootApp0, firmware };
     }
 
     function refreshPartitionUI() {
       const custom = parseCustomFiles();
-      const isMerged = custom.hasFiles && custom.isMerged;
+      const isMerged = flashPackagingMode === "simple" || (custom.hasFiles && custom.isMerged);
       el.partitionCard.style.opacity = isMerged ? "0.45" : "1";
 
-      if (custom.hasFiles) {
+      if (flashPackagingMode === "simple") {
+        if (custom.merged) {
+          el.simpleMergedSummary.textContent = `✔ Arquivo selecionado: ${custom.merged.name} (${(custom.merged.size / 1048576).toFixed(2)} MB — será gravado em 0x0)`;
+        } else if (custom.mergedUrl) {
+          el.simpleMergedSummary.textContent = `✔ Link configurado: ${custom.mergedUrl} (será baixado e gravado em 0x0)`;
+        } else {
+          el.simpleMergedSummary.textContent = "Escolha um arquivo .merged.bin ou cole um link acima para liberar a gravação.";
+        }
+      } else if (el.fileCustomBins.files && el.fileCustomBins.files.length > 0) {
         if (custom.isMerged) {
           el.customBinsSummary.textContent = `✔ Binário unificado detectado: ${custom.merged.name} (será gravado em 0x0)`;
         } else {
           const parts = [];
-          if (custom.bootloader) parts.push(`Bootloader: ${custom.bootloader.name}`);
-          if (custom.bootApp0) parts.push(`boot_app0: ${custom.bootApp0.name}`);
-          if (custom.firmware) parts.push(`Firmware: ${custom.firmware.name}`);
-          el.customBinsSummary.textContent = parts.length ? "✔ Detectado: " + parts.join(" | ") : "⚠️ Nenhum arquivo reconhecido pelo nome.";
+          if (custom.bootloader) parts.push(`✔ Bootloader: ${custom.bootloader.name}`);
+          else parts.push("❌ Falta *bootloader.bin");
+          if (custom.bootApp0) parts.push(`✔ boot_app0: ${custom.bootApp0.name}`);
+          else parts.push("❌ Falta boot_app0.bin");
+          if (custom.firmware) parts.push(`✔ Firmware: ${custom.firmware.name}`);
+          else parts.push("❌ Falta *.ino.bin");
+          el.customBinsSummary.textContent = parts.join(" | ");
         }
       } else {
-        el.customBinsSummary.textContent = "";
+        el.customBinsSummary.textContent = "Selecione os 3 arquivos .bin acima para liberar a gravação.";
       }
 
       const flashMb = parseInt(el.flashCapacitySelect.value, 10) || 4;
-      const appKb = parseInt(el.appSizeSelect.value, 10) || 2048;
+      let appKb = 2048;
+      if (el.appSizeSelect.value === "auto") {
+        // Se houver .ino.bin selecionado, calcula tamanho real + 64 KB de folga (alinhado a 64 KB)
+        const fwBytes = custom.firmware ? custom.firmware.size : (1590 * 1024);
+        const alignedBytes = Math.ceil((fwBytes + 65536) / 0x10000) * 0x10000;
+        appKb = Math.round(alignedBytes / 1024);
+        const optAuto = document.getElementById("optAppAuto");
+        if (optAuto) optAuto.textContent = `Automático (${(appKb / 1024).toFixed(2)} MB p/ .ino.bin)`;
+      } else {
+        appKb = parseInt(el.appSizeSelect.value, 10) || 2048;
+      }
       const fsMb = parseFloat(el.fsSizeMb.value) || 1.9375;
 
       currentLayout = buildPartitionLayout(flashMb, appKb, fsMb);
       const maxMb = (currentLayout.maxFsAvailable / (1024 * 1024)).toFixed(2);
 
       // Atualiza botões de preset conforme tamanho da Flash
-      el.presetBtns.querySelectorAll(".preset-btn").forEach((btn) => {
+      el.presetBtns.querySelectorAll(".preset-btn[data-mb]").forEach((btn) => {
         const val = parseFloat(btn.dataset.mb);
         btn.disabled = (val * 1024 * 1024) > currentLayout.maxFsAvailable;
         btn.classList.toggle("active", Math.abs(val - fsMb) < 0.02);
@@ -992,26 +1101,64 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
     function updateFlashButtonState() {
       const custom = parseCustomFiles();
       const isMerged = custom.hasFiles && custom.isMerged;
-      const layoutOk = isMerged || (currentLayout && currentLayout.valid);
-      el.btnFlash.disabled = !(esploader && layoutOk);
+      const layoutOk = isMerged || (custom.hasFiles && currentLayout && currentLayout.valid);
+      el.btnFlash.disabled = !(esploader && custom.hasFiles && layoutOk);
     }
 
     // Eventos da UI de partições
     el.flashCapacitySelect.addEventListener("change", () => {
+      if (el.appSizeSelect.value === "auto") {
+        maximizeLittleFs();
+        return;
+      }
       const flashMb = parseInt(el.flashCapacitySelect.value, 10);
-      const appKb = parseInt(el.appSizeSelect.value, 10);
+      const appKb = parseInt(el.appSizeSelect.value, 10) || 2048;
       const maxMb = Math.floor(((flashMb * 1024 * 1024 - 0x10000 - appKb * 1024) / (1024 * 1024)) * 100) / 100;
       if (parseFloat(el.fsSizeMb.value) > maxMb) {
         el.fsSizeMb.value = maxMb.toFixed(2);
       }
       refreshPartitionUI();
     });
-    el.appSizeSelect.addEventListener("change", refreshPartitionUI);
+    function maximizeLittleFs() {
+      const custom = parseCustomFiles();
+      const flashMb = parseInt(el.flashCapacitySelect.value, 10) || 4;
+      let appKb = 2048;
+      if (el.appSizeSelect.value === "auto") {
+        const fwBytes = custom.firmware ? custom.firmware.size : (1590 * 1024);
+        appKb = Math.round((Math.ceil((fwBytes + 65536) / 0x10000) * 0x10000) / 1024);
+      } else {
+        appKb = parseInt(el.appSizeSelect.value, 10) || 2048;
+      }
+      const availBytes = (flashMb * 1024 * 1024) - 0x10000 - (appKb * 1024);
+      const alignedAvail = Math.floor(availBytes / 0x1000) * 0x1000;
+      el.fsSizeMb.value = (alignedAvail / (1024 * 1024)).toFixed(4);
+      refreshPartitionUI();
+    }
+
+    el.appSizeSelect.addEventListener("change", () => {
+      if (el.appSizeSelect.value === "auto") {
+        maximizeLittleFs();
+      } else {
+        refreshPartitionUI();
+      }
+    });
     el.fsSizeMb.addEventListener("input", refreshPartitionUI);
-    el.fileCustomBins.addEventListener("change", refreshPartitionUI);
+    el.fileSimpleMerged.addEventListener("change", refreshPartitionUI);
+    el.urlSimpleMerged.addEventListener("input", refreshPartitionUI);
+    el.fileCustomBins.addEventListener("change", () => {
+      const custom = parseCustomFiles();
+      if (custom.hasFiles && !custom.isMerged && custom.firmware) {
+        el.appSizeSelect.value = "auto";
+        maximizeLittleFs();
+      } else {
+        refreshPartitionUI();
+      }
+    });
+
+    document.getElementById("btnMaxFs").addEventListener("click", maximizeLittleFs);
 
     el.presetBtns.addEventListener("click", (e) => {
-      const btn = e.target.closest(".preset-btn");
+      const btn = e.target.closest(".preset-btn[data-mb]");
       if (!btn || btn.disabled) return;
       el.fsSizeMb.value = btn.dataset.mb;
       refreshPartitionUI();
@@ -1037,17 +1184,33 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
     });
 
     // =========================================================================
-    // 4. CONEXÃO SERIAL COM ESP32 / ESP32-S3
+    // 4. CONEXÃO INICIAL USB + SINCRONIZAÇÃO COM GRAVADOR (SEM PERDER PORTA)
     // =========================================================================
-    el.btnConnect.addEventListener("click", async () => {
+    async function releaseFlasherLoader() {
+      try {
+        if (transport) await transport.disconnect();
+      } catch (_) { }
+      try {
+        if (connectedPort && (connectedPort.readable || connectedPort.writable)) {
+          await connectedPort.close();
+        }
+      } catch (_) { }
+      transport = null;
+      esploader = null;
+      connectedPort = null;
+      el.devicePills.style.display = "none";
+      updateFlashButtonState();
+    }
+
+    async function connectFlasherLoader() {
+      if (!lastSelectedPort) return;
       try {
         await stopSerialMonitor();
+        await releaseFlasherLoader();
         el.missingBinAlert.classList.remove("show");
         el.terminalLog.textContent = "";
-        log("🔌 Solicitando acesso à porta USB/Serial...");
 
-        connectedPort = await navigator.serial.requestPort();
-        lastSelectedPort = connectedPort;
+        connectedPort = lastSelectedPort;
         transport = new Transport(connectedPort, true);
 
         const terminal = {
@@ -1063,19 +1226,15 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
         esploader = new ESPLoader({ transport, baudrate: baud, terminal });
 
         el.btnConnect.disabled = true;
-        el.progressLabel.textContent = "Conectando e sincronizando com o chip (se necessário, segure BOOT)...";
+        el.progressLabel.textContent = "Sincronizando com o chip (se necessário, segure BOOT)...";
 
         const chipName = await esploader.main();
         const chipUpper = String(chipName || esploader.chip?.CHIP_NAME || "").toUpperCase();
 
-        // Identifica automaticamente ESP32 vs ESP32-S3
         let profileKey = "esp32";
-        if (chipUpper.includes("S3")) {
-          profileKey = "esp32s3";
-        }
+        if (chipUpper.includes("S3")) profileKey = "esp32s3";
         el.boardSelect.value = profileKey;
 
-        // Detecta tamanho da Flash (esptool-js 0.4.x usa getFlashSize() em KB)
         let flashNum = 4;
         if (typeof esploader.getFlashSize === "function") {
           const kb = await esploader.getFlashSize();
@@ -1095,38 +1254,67 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
         el.lblFlash.textContent = flashStr;
         el.lblProfile.textContent = manifest?.boards?.[profileKey]?.label || profileKey.toUpperCase();
         el.devicePills.style.display = "flex";
-        el.btnDisconnect.disabled = false;
         el.progressLabel.textContent = "Placa pronta para gravação!";
 
         refreshPartitionUI();
-        log(`✅ Conectado com sucesso: ${chipName} | Flash detectada: ${flashStr}`);
+        log(`✅ Conectado ao gravador: ${chipName} | Flash detectada: ${flashStr}`);
       } catch (err) {
-        log(`❌ Falha na conexão: ${err.message}`);
-        el.progressLabel.textContent = "Erro ao conectar.";
-        await safeDisconnect();
+        log(`❌ Falha ao sincronizar gravador: ${err.message}`);
+        el.progressLabel.textContent = "Erro ao sincronizar gravador. Clique em 'Redetectar Chip'.";
+        await releaseFlasherLoader();
+      } finally {
+        el.btnConnect.disabled = false;
+      }
+    }
+
+    el.btnConnect.addEventListener("click", connectFlasherLoader);
+
+    function describeUsbPort(port) {
+      const info = port && port.getInfo ? port.getInfo() : {};
+      const vid = info.usbVendorId;
+      const pid = info.usbProductId;
+      if (!vid) return "";
+      const names = {
+        0x10C4: "Silicon Labs CP210x",
+        0x1A86: pid === 0x55D4 ? "WCH USB Single Serial" : "CH340 / CH9102",
+        0x303A: "Espressif USB",
+        0x0403: "FTDI UART"
+      };
+      return names[vid] || `USB 0x${vid.toString(16)}`;
+    }
+
+    el.btnUsbConnect.addEventListener("click", async () => {
+      try {
+        lastSelectedPort = await navigator.serial.requestPort();
+        const chipBridge = describeUsbPort(lastSelectedPort);
+        const tag = chipBridge ? `Conectado — ${chipBridge}` : "Conectado";
+
+        el.usbGateStatus.innerHTML = `<span style="color:#15803d; font-weight:700;">(${tag})</span>`;
+        el.btnUsbConnect.style.display = "none";
+        el.btnUsbDisconnect.style.display = "inline-flex";
+        el.modeSwitcher.style.display = "grid";
+
+        // Inicia direto no Serial Monitor com a porta já conectada
+        await setMainMode("monitor");
+        await startSerialMonitor();
+      } catch (err) {
+        el.usbGateStatus.textContent = "⚠️ Nenhuma porta selecionada (" + err.message + ").";
       }
     });
 
-    async function safeDisconnect() {
-      try {
-        if (transport) await transport.disconnect();
-      } catch (_) { }
-      try {
-        if (connectedPort && connectedPort.readable) await connectedPort.close();
-      } catch (_) { }
-      transport = null;
-      esploader = null;
-      connectedPort = null;
-      el.btnConnect.disabled = false;
-      el.btnDisconnect.disabled = true;
-      el.devicePills.style.display = "none";
-      updateFlashButtonState();
-    }
+    el.btnUsbDisconnect.addEventListener("click", async () => {
+      await stopSerialMonitor();
+      await releaseFlasherLoader();
+      if (popupWin && !popupWin.closed) popupWin.close();
+      lastSelectedPort = null;
+      activeMainMode = null;
 
-    el.btnDisconnect.addEventListener("click", async () => {
-      await safeDisconnect();
-      log("🔌 Desconectado.");
-      el.progressLabel.textContent = "Desconectado.";
+      el.usbGateStatus.textContent = "";
+      el.btnUsbConnect.style.display = "inline-flex";
+      el.btnUsbDisconnect.style.display = "none";
+      el.modeSwitcher.style.display = "none";
+      modeEl.secMonitor.style.display = "none";
+      modeEl.secFlasher.style.display = "none";
     });
 
     // =========================================================================
@@ -1146,16 +1334,13 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
       if (!esploader) return;
 
       el.btnFlash.disabled = true;
-      el.btnDisconnect.disabled = true;
       el.missingBinAlert.classList.remove("show");
       el.progressBar.style.width = "0%";
       el.progressPct.textContent = "0%";
 
       try {
         const boardKey = el.boardSelect.value;
-        const sketchName = manifest?.sketchName || "Datalogger_V_2_7_0";
         const boardCfg = manifest?.boards?.[boardKey] || {};
-        const folder = boardCfg.folder || `./firmware/${boardKey}`;
         const bootloaderOffset = boardCfg.bootloaderOffset || (boardKey === "esp32s3" ? "0x0" : "0x1000");
         const partitionsOffset = boardCfg.partitionsOffset || "0x8000";
         const bootApp0Offset = boardCfg.bootApp0Offset || "0xE000";
@@ -1164,21 +1349,17 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
         const custom = parseCustomFiles();
         const fileArray = [];
 
-        if (custom.hasFiles && custom.isMerged) {
-          el.progressLabel.textContent = "Lendo arquivo .merged.bin local...";
-          const mergedBytes = new Uint8Array(await custom.merged.arrayBuffer());
+        if (flashPackagingMode === "simple" || (custom.hasFiles && custom.isMerged)) {
+          el.progressLabel.textContent = "Preparando binário unificado (.merged.bin)...";
+          const mergedBytes = custom.merged
+            ? new Uint8Array(await custom.merged.arrayBuffer())
+            : await fetchBinAsUint8(custom.mergedUrl, "Binário Unificado (.merged.bin)");
           fileArray.push({ data: uint8ToBstr(mergedBytes), address: 0x0 });
         } else {
-          el.progressLabel.textContent = "Preparando binários e tabela de partições...";
-          const bootloaderBytes = custom.bootloader
-            ? new Uint8Array(await custom.bootloader.arrayBuffer())
-            : await fetchBinAsUint8(`${folder}/${sketchName}.ino.bootloader.bin`, "Bootloader");
-          const bootApp0Bytes = custom.bootApp0
-            ? new Uint8Array(await custom.bootApp0.arrayBuffer())
-            : await fetchBinAsUint8(`${folder}/boot_app0.bin`, "boot_app0");
-          const firmwareBytes = custom.firmware
-            ? new Uint8Array(await custom.firmware.arrayBuffer())
-            : await fetchBinAsUint8(`${folder}/${sketchName}.ino.bin`, "Firmware Datalogger");
+          el.progressLabel.textContent = "Preparando binários locais e tabela de partições...";
+          const bootloaderBytes = new Uint8Array(await custom.bootloader.arrayBuffer());
+          const bootApp0Bytes = new Uint8Array(await custom.bootApp0.arrayBuffer());
+          const firmwareBytes = new Uint8Array(await custom.firmware.arrayBuffer());
 
           if (firmwareBytes.length > currentLayout.appSize) {
             throw new Error(
@@ -1245,7 +1426,6 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
           el.missingBinAlert.classList.add("show");
         }
       } finally {
-        el.btnDisconnect.disabled = false;
         updateFlashButtonState();
       }
     });
@@ -1261,85 +1441,181 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
     let monPort = null;
     let monReader = null;
     let monKeepReading = false;
+    let monReadLoopPromise = null;
+    let popupWin = null;
+    let monHistory = []; // [{ ts: "HH:MM:SS.mmm", text: "..." }]
+    let monPartial = "";
+    let monCurrentLineEl = null;
 
     const monEl = {
-      win: document.getElementById("serialFloat"),
-      header: document.getElementById("serialFloatHeader"),
-      dot: document.getElementById("serialStatusDot"),
       baud: document.getElementById("serialMonBaud"),
       btnOpen1: document.getElementById("btnOpenMonitor"),
       btnOpen2: document.getElementById("btnOpenMonitorPost"),
-      btnClose: document.getElementById("btnCloseMonitor"),
-      btnConnect: document.getElementById("btnMonConnect"),
-      btnStop: document.getElementById("btnMonStop"),
+      btnToggle: document.getElementById("btnMonToggle"),
       btnReset: document.getElementById("btnMonReset"),
       btnClear: document.getElementById("btnMonClear"),
       btnSave: document.getElementById("btnMonSave"),
+      chkTs: document.getElementById("chkMonTs"),
       chkScroll: document.getElementById("chkMonScroll"),
       output: document.getElementById("serialMonOutput"),
       input: document.getElementById("serialMonInput"),
       btnSend: document.getElementById("btnMonSend")
     };
 
-    function monAppend(text) {
-      monEl.output.textContent += text;
-      if (monEl.output.textContent.length > 150000) {
-        monEl.output.textContent = monEl.output.textContent.slice(-100000);
+    function formatTimeNow() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      const ss = String(d.getSeconds()).padStart(2, "0");
+      const ms = String(d.getMilliseconds()).padStart(3, "0");
+      return `${hh}:${mm}:${ss}.${ms}`;
+    }
+
+    function buildLineDom(doc, item) {
+      const div = doc.createElement("div");
+      div.className = "mon-line";
+      const spTs = doc.createElement("span");
+      spTs.className = "mon-ts";
+      spTs.textContent = `${item.ts} -> `;
+      const spTxt = doc.createElement("span");
+      spTxt.textContent = item.text;
+      div.appendChild(spTs);
+      div.appendChild(spTxt);
+      return div;
+    }
+
+    function syncPopupAll() {
+      if (!popupWin || popupWin.closed) return;
+      const pOut = popupWin.document.getElementById("pOut");
+      const pScroll = popupWin.document.getElementById("pScroll");
+      if (!pOut) return;
+      pOut.classList.toggle("show-ts", monEl.chkTs.checked);
+      const frag = popupWin.document.createDocumentFragment();
+      for (const item of monHistory) {
+        frag.appendChild(buildLineDom(popupWin.document, item));
       }
+      if (monPartial.length > 0) {
+        frag.appendChild(buildLineDom(popupWin.document, { ts: formatTimeNow(), text: monPartial }));
+      }
+      pOut.innerHTML = "";
+      pOut.appendChild(frag);
+      if (!pScroll || pScroll.checked) pOut.scrollTop = pOut.scrollHeight;
+    }
+
+    function syncPopupState(isOn) {
+      if (!popupWin || popupWin.closed) return;
+      const d = popupWin.document;
+      const dot = d.getElementById("pDot");
+      if (dot) dot.style.background = isOn ? "#10b981" : "#64748b";
+      const pToggle = d.getElementById("pToggle");
+      if (pToggle) {
+        pToggle.textContent = isOn ? "⏹ Parar" : "▶ Conectar";
+        pToggle.className = isOn ? "" : "pri";
+      }
+      ["pReset", "pInput", "pSend"].forEach((id) => {
+        const node = d.getElementById(id);
+        if (node) node.disabled = !isOn;
+      });
+    }
+
+    function clearSerialHistory() {
+      monHistory = [];
+      monPartial = "";
+      monCurrentLineEl = null;
+      monEl.output.innerHTML = "";
+      syncPopupAll();
+    }
+
+    function monAppend(chunk) {
+      const normalized = String(chunk).replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      const parts = normalized.split("\n");
+
+      for (let i = 0; i < parts.length; i++) {
+        const part = parts[i];
+        if (part.length > 0) {
+          monPartial += part;
+          if (!monCurrentLineEl) {
+            monCurrentLineEl = buildLineDom(document, { ts: formatTimeNow(), text: monPartial });
+            monEl.output.appendChild(monCurrentLineEl);
+          } else {
+            monCurrentLineEl.lastChild.textContent = monPartial;
+          }
+        }
+        if (i < parts.length - 1) {
+          // Fecha a linha atual e registra timestamp definitivo
+          const ts = monCurrentLineEl ? monCurrentLineEl.firstChild.textContent.replace(" -> ", "") : formatTimeNow();
+          const item = { ts, text: monPartial };
+          monHistory.push(item);
+          if (!monCurrentLineEl) {
+            monEl.output.appendChild(buildLineDom(document, item));
+          }
+          monPartial = "";
+          monCurrentLineEl = null;
+
+          if (monHistory.length > 2500) {
+            monHistory.shift();
+            if (monEl.output.firstChild) monEl.output.removeChild(monEl.output.firstChild);
+          }
+        }
+      }
+
       if (monEl.chkScroll.checked) {
         monEl.output.scrollTop = monEl.output.scrollHeight;
       }
+      syncPopupAll();
     }
 
     function setMonUiConnected(isOn) {
-      monEl.dot.classList.toggle("on", isOn);
-      monEl.btnConnect.disabled = isOn;
-      monEl.btnStop.disabled = !isOn;
+      monEl.btnToggle.textContent = isOn ? "⏹ Parar" : "▶ Conectar";
+      monEl.btnToggle.className = isOn ? "btn-secondary" : "btn-primary";
       monEl.btnReset.disabled = !isOn;
       monEl.input.disabled = !isOn;
       monEl.btnSend.disabled = !isOn;
+      syncPopupState(isOn);
     }
 
     async function startSerialMonitor() {
       if (monKeepReading) return;
       try {
-        // Se o gravador esptool-js ainda estiver segurando a porta, libera antes
         if (esploader || transport) {
           lastSelectedPort = connectedPort || lastSelectedPort;
-          await safeDisconnect();
+          await releaseFlasherLoader();
           await new Promise((r) => setTimeout(r, 150));
         }
 
         monPort = lastSelectedPort || await navigator.serial.requestPort();
         lastSelectedPort = monPort;
 
-        const baud = parseInt(monEl.baud.value, 10) || 115200;
+        const baud = parseInt(monEl.baud.value, 10) || 9600;
         if (!monPort.readable) {
           await monPort.open({ baudRate: baud });
         }
 
         monKeepReading = true;
         setMonUiConnected(true);
-        monEl.output.textContent = `✅ Serial Monitor conectado (${baud} bps)...\n`;
+        monAppend(`\n--- Serial Monitor conectado (${baud} bps) ---\n`);
 
         const decoder = new TextDecoder("utf-8", { fatal: false });
-        while (monPort.readable && monKeepReading) {
-          monReader = monPort.readable.getReader();
-          try {
-            while (monKeepReading) {
-              const { value, done } = await monReader.read();
-              if (done) break;
-              if (value) {
-                monAppend(decoder.decode(value, { stream: true }));
+        monReadLoopPromise = (async () => {
+          while (monPort && monPort.readable && monKeepReading) {
+            monReader = monPort.readable.getReader();
+            try {
+              while (monKeepReading) {
+                const { value, done } = await monReader.read();
+                if (done) break;
+                if (value) {
+                  monAppend(decoder.decode(value, { stream: true }));
+                }
               }
+            } catch (readErr) {
+              if (monKeepReading) monAppend(`\n⚠️ Leitura interrompida: ${readErr.message}\n`);
+            } finally {
+              try { monReader.releaseLock(); } catch (_) {}
+              monReader = null;
             }
-          } catch (readErr) {
-            if (monKeepReading) monAppend(`\n⚠️ Leitura interrompida: ${readErr.message}\n`);
-          } finally {
-            try { monReader.releaseLock(); } catch (_) {}
-            monReader = null;
           }
-        }
+        })();
+        await monReadLoopPromise;
       } catch (err) {
         monAppend(`\n❌ Erro ao abrir Serial Monitor: ${err.message}\n`);
         await stopSerialMonitor();
@@ -1352,12 +1628,25 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
         if (monReader) await monReader.cancel();
       } catch (_) {}
       try {
+        if (monReadLoopPromise) await monReadLoopPromise;
+      } catch (_) {}
+      monReadLoopPromise = null;
+      try {
         if (monPort && (monPort.readable || monPort.writable)) {
           await monPort.close();
         }
       } catch (_) {}
       monPort = null;
       setMonUiConnected(false);
+    }
+
+    async function toggleSerialMonitor() {
+      if (monKeepReading) {
+        await stopSerialMonitor();
+        monAppend("\n⏹ Serial Monitor parado.\n");
+      } else {
+        await startSerialMonitor();
+      }
     }
 
     async function resetEspFromMonitor() {
@@ -1372,43 +1661,167 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
       }
     }
 
-    async function sendSerialLine() {
+    async function sendSerialLine(customText) {
       if (!monPort || !monPort.writable) return;
-      const txt = monEl.input.value;
+      const txt = typeof customText === "string" ? customText : monEl.input.value;
       if (!txt) return;
       try {
         const writer = monPort.writable.getWriter();
         await writer.write(new TextEncoder().encode(txt + "\r\n"));
         writer.releaseLock();
         monAppend(`> ${txt}\n`);
-        monEl.input.value = "";
+        if (typeof customText !== "string") monEl.input.value = "";
       } catch (e) {
         monAppend(`\n❌ Erro ao enviar: ${e.message}\n`);
       }
     }
 
-    function openMonitorWindow(autoConnect = true) {
-      monEl.win.classList.add("open");
-      if (autoConnect && !monKeepReading) {
-        startSerialMonitor();
+    function openRealPopupMonitor() {
+      if (popupWin && !popupWin.closed) {
+        popupWin.focus();
+        if (!monKeepReading) startSerialMonitor();
+        return;
+      }
+      popupWin = window.open("", "DataloggerSerialWin", "width=740,height=520,resizable=yes,scrollbars=yes");
+      if (!popupWin) {
+        alert("⚠️ O navegador bloqueou a nova janela (pop-up). Permita pop-ups para este site ou use a 'Janela Flutuante'.");
+        return;
+      }
+
+      const currentBaud = monEl.baud.value;
+      popupWin.document.open();
+      popupWin.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Serial Monitor — AgroERP Datalogger</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, sans-serif; background: #0b1220; color: #e6edf7; display: flex; flex-direction: column; height: 100vh; }
+  .bar { padding: 8px 12px; background: #16233a; border-bottom: 1px solid #263654; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #64748b; display: inline-block; }
+  select, input { background: #18253d; color: #e6edf7; border: 1px solid #263654; border-radius: 6px; padding: 6px 8px; font-size: 0.84rem; }
+  button { border: 0; border-radius: 6px; padding: 6px 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer; background: #18253d; color: #e6edf7; border: 1px solid #263654; }
+  button.pri { background: #3b82f6; color: #fff; border: 0; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  #pOut { flex: 1; margin: 0; padding: 12px; background: #060a12; color: #00ff66; font-family: Consolas, monospace; font-size: 0.83rem; line-height: 1.42; overflow-y: auto; white-space: pre-wrap; word-break: break-word; }
+  .mon-line { min-height: 1.2em; }
+  .mon-ts { display: none; color: #64748b; user-select: none; }
+  .show-ts .mon-ts { display: inline; }
+  .inp { padding: 8px 12px; background: #111b2e; border-top: 1px solid #263654; display: flex; gap: 8px; }
+  .inp input { flex: 1; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <span id="pDot" class="dot"></span>
+    <select id="pBaud">
+      <option value="9600">9600 bps</option>
+      <option value="115200">115200 bps</option>
+      <option value="74880">74880 bps</option>
+      <option value="230400">230400 bps</option>
+      <option value="921600">921600 bps</option>
+    </select>
+    <button id="pToggle" class="pri">▶ Conectar</button>
+    <button id="pReset" disabled>🔄 Reset ESP</button>
+    <button id="pClear">🧹 Limpar</button>
+    <button id="pSave">💾 Salvar .txt</button>
+    <label style="margin-left:auto; font-size:0.8rem; display:flex; align-items:center; gap:4px; cursor:pointer;">
+      <input type="checkbox" id="pTs" /> 🕒 Hora
+    </label>
+    <label style="font-size:0.8rem; display:flex; align-items:center; gap:4px; cursor:pointer;">
+      <input type="checkbox" id="pScroll" checked /> Auto-rolar
+    </label>
+  </div>
+  <div id="pOut"></div>
+  <div class="inp">
+    <input id="pInput" type="text" placeholder="Enviar comando (Enter)..." disabled />
+    <button id="pSend" class="pri" disabled>Enviar</button>
+  </div>
+</body>
+</html>`);
+      popupWin.document.close();
+
+      const pd = popupWin.document;
+      pd.getElementById("pBaud").value = currentBaud;
+      pd.getElementById("pTs").checked = monEl.chkTs.checked;
+      pd.getElementById("pBaud").addEventListener("change", (e) => {
+        monEl.baud.value = e.target.value;
+        monEl.baud.dispatchEvent(new Event("change"));
+      });
+      pd.getElementById("pTs").addEventListener("change", (e) => {
+        monEl.chkTs.checked = e.target.checked;
+        monEl.output.classList.toggle("show-ts", monEl.chkTs.checked);
+        syncPopupAll();
+      });
+      pd.getElementById("pToggle").addEventListener("click", toggleSerialMonitor);
+      pd.getElementById("pReset").addEventListener("click", () => resetEspFromMonitor());
+      pd.getElementById("pClear").addEventListener("click", clearSerialHistory);
+      pd.getElementById("pSave").addEventListener("click", () => monEl.btnSave.click());
+      pd.getElementById("pSend").addEventListener("click", () => {
+        const inp = pd.getElementById("pInput");
+        sendSerialLine(inp.value);
+        inp.value = "";
+      });
+      pd.getElementById("pInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") pd.getElementById("pSend").click();
+      });
+
+      syncPopupAll();
+      syncPopupState(monKeepReading);
+      if (!monKeepReading) startSerialMonitor();
+    }
+
+    const modeEl = {
+      btnMonitor: document.getElementById("btnModeMonitor"),
+      btnFlasher: document.getElementById("btnModeFlasher"),
+      secMonitor: document.getElementById("monitorMainSection"),
+      secFlasher: document.getElementById("flasherSection")
+    };
+    let activeMainMode = null;
+
+    async function setMainMode(mode) {
+      if (!lastSelectedPort) return;
+      activeMainMode = mode;
+      if (mode === "monitor") {
+        await releaseFlasherLoader();
+        modeEl.btnMonitor.className = "mode-btn active";
+        modeEl.btnFlasher.className = "mode-btn";
+        modeEl.secMonitor.style.display = "block";
+        modeEl.secFlasher.style.display = "none";
+        if (!monKeepReading) await startSerialMonitor();
+      } else {
+        await stopSerialMonitor();
+        modeEl.btnMonitor.className = "mode-btn";
+        modeEl.btnFlasher.className = "mode-btn active-flasher";
+        modeEl.secMonitor.style.display = "none";
+        modeEl.secFlasher.style.display = "block";
+        await connectFlasherLoader();
       }
     }
 
-    monEl.btnOpen1.addEventListener("click", () => openMonitorWindow(true));
-    monEl.btnOpen2.addEventListener("click", () => openMonitorWindow(true));
-    monEl.btnClose.addEventListener("click", async () => {
-      monEl.win.classList.remove("open");
-      await stopSerialMonitor();
-    });
-    monEl.btnConnect.addEventListener("click", startSerialMonitor);
-    monEl.btnStop.addEventListener("click", async () => {
-      await stopSerialMonitor();
-      monAppend("\n⏹ Serial Monitor parado.\n");
-    });
+    modeEl.btnMonitor.addEventListener("click", () => setMainMode("monitor"));
+    modeEl.btnFlasher.addEventListener("click", () => setMainMode("flasher"));
+    el.btnOpenPopupWin.addEventListener("click", openRealPopupMonitor);
+
+    monEl.btnOpen1.addEventListener("click", openRealPopupMonitor);
+    monEl.btnOpen2.addEventListener("click", openRealPopupMonitor);
+    monEl.btnToggle.addEventListener("click", toggleSerialMonitor);
     monEl.btnReset.addEventListener("click", resetEspFromMonitor);
-    monEl.btnClear.addEventListener("click", () => { monEl.output.textContent = ""; });
+    monEl.btnClear.addEventListener("click", clearSerialHistory);
+    monEl.chkTs.addEventListener("change", () => {
+      monEl.output.classList.toggle("show-ts", monEl.chkTs.checked);
+      if (popupWin && !popupWin.closed) {
+        const pTs = popupWin.document.getElementById("pTs");
+        if (pTs) pTs.checked = monEl.chkTs.checked;
+        syncPopupAll();
+      }
+    });
     monEl.btnSave.addEventListener("click", () => {
-      const blob = new Blob([monEl.output.textContent], { type: "text/plain;charset=utf-8" });
+      const showTs = monEl.chkTs.checked;
+      const linesText = monHistory.map((item) => showTs ? `${item.ts} -> ${item.text}` : item.text);
+      if (monPartial) linesText.push(monPartial);
+      const blob = new Blob([linesText.join("\n")], { type: "text/plain;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `serial_datalogger_${new Date().toISOString().slice(0,19).replace(/[:T]/g,"-")}.txt`;
@@ -1424,30 +1837,6 @@ Dica: Você pode arrastar esta janela pela barra superior e redimensionar pelo c
         await startSerialMonitor();
       }
     });
-
-    // Arrastar janela flutuante pela barra de título
-    (function makeDraggable(win, handle) {
-      let dragging = false, offsetX = 0, offsetY = 0;
-      handle.addEventListener("mousedown", (e) => {
-        if (e.target.closest("button")) return;
-        dragging = true;
-        const rect = win.getBoundingClientRect();
-        win.style.left = rect.left + "px";
-        win.style.top = rect.top + "px";
-        win.style.right = "auto";
-        win.style.bottom = "auto";
-        offsetX = e.clientX - rect.left;
-        offsetY = e.clientY - rect.top;
-      });
-      window.addEventListener("mousemove", (e) => {
-        if (!dragging) return;
-        const x = Math.max(0, Math.min(window.innerWidth - 120, e.clientX - offsetX));
-        const y = Math.max(0, Math.min(window.innerHeight - 60, e.clientY - offsetY));
-        win.style.left = x + "px";
-        win.style.top = y + "px";
-      });
-      window.addEventListener("mouseup", () => { dragging = false; });
-    })(monEl.win, monEl.header);
   </script>
 </body>
 
