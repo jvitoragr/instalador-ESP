@@ -427,6 +427,121 @@
     .mon-line { min-height: 1.2em; }
     .mon-ts { display: none; color: #64748b; user-select: none; }
     .show-ts .mon-ts { display: inline; }
+    .mon-link {
+      color: #38bdf8;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .mon-link:hover {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.14);
+      border-radius: 3px;
+    }
+    .mon-copy {
+      background: transparent !important;
+      border: 0 !important;
+      color: #94a3b8;
+      padding: 0 3px !important;
+      margin: 0 2px 0 1px;
+      font-size: 0.76rem !important;
+      line-height: 1;
+      cursor: pointer;
+      vertical-align: baseline;
+    }
+    .mon-copy:hover {
+      color: #f8fafc;
+    }
+    .mon-icon-btn {
+      padding: 6px 8px !important;
+      font-size: 0.88rem !important;
+      line-height: 1;
+      min-width: 32px;
+      justify-content: center;
+    }
+    .mon-icon-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      margin: 0;
+    }
+    .mon-icon-toggle input {
+      display: none;
+    }
+    .mon-icon-toggle.active {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+    }
+    .mon-right-tools {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ip-menu-wrap {
+      position: relative;
+      display: none;
+    }
+    .ip-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      min-width: 230px;
+      max-height: 240px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+      padding: 5px;
+      z-index: 60;
+    }
+    .ip-dropdown.open {
+      display: block;
+    }
+    .ip-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.8rem;
+    }
+    .ip-item:hover {
+      background: #f0fdf4;
+    }
+    .ip-item a {
+      color: #0369a1;
+      text-decoration: none;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .ip-item a:hover {
+      text-decoration: underline;
+    }
+    .ip-item button {
+      padding: 3px 6px !important;
+      font-size: 0.78rem !important;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+    }
     .serial-input-bar {
       padding: 8px 12px;
       background: #f1f7f5;
@@ -475,7 +590,7 @@
     <header>
       <div class="badge-ver" id="appVersionBadge">AgroERP • Gravador Web USB &amp; Serial Monitor</div>
       <h1>⚡ Gravador Web &amp; Serial Monitor ESP32</h1>
-      <p>Compatível com o Datalogger e qualquer outro projeto <strong>ESP32 / ESP32-S3</strong> compilado na Arduino IDE.</p>
+      <p>Compatível com o Datalogger V2.8 e qualquer projeto <strong>ESP32 / ESP32-S3 / ESP32-S2 Mini / ESP32-C3 / ESP32-C6</strong>.</p>
     </header>
 
     <div id="browserAlert" class="alert alert-danger">
@@ -524,15 +639,21 @@
             <option value="921600">921600 bps</option>
           </select>
           <button type="button" id="btnMonToggle" class="btn-primary">▶ Conectar</button>
-          <button type="button" id="btnMonReset" class="btn-secondary" disabled title="Reinicia o ESP32 para ver o boot desde o início">🔄 Reset ESP</button>
-          <button type="button" id="btnMonClear" class="btn-secondary">🧹 Limpar</button>
-          <button type="button" id="btnMonSave" class="btn-secondary">💾 Salvar .txt</button>
-          <label style="display:inline-flex; align-items:center; gap:5px; margin:0 0 0 auto; font-size:0.8rem; cursor:pointer;">
-            <input type="checkbox" id="chkMonTs" style="width:auto;" /> 🕒 Hora
-          </label>
-          <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.8rem; cursor:pointer;">
-            <input type="checkbox" id="chkMonScroll" checked style="width:auto;" /> Auto-rolar
-          </label>
+          <button type="button" id="btnMonReset" class="btn-secondary" disabled title="Reiniciar placa (Reset)">🔄 Reset</button>
+          <button type="button" id="btnMonClear" class="btn-secondary mon-icon-btn" title="Limpar terminal">🧹</button>
+          <button type="button" id="btnMonSave" class="btn-secondary mon-icon-btn" title="Salvar log (.txt)">💾</button>
+          <div class="mon-right-tools">
+            <div id="ipMenuWrap" class="ip-menu-wrap">
+              <button type="button" id="btnIpMenu" class="btn-secondary" title="IPs / endereços detectados no terminal">🌐 IPs (0) ▾</button>
+              <div id="ipDropdown" class="ip-dropdown"></div>
+            </div>
+            <label id="lblMonTs" class="mon-icon-toggle" title="Mostrar ou ocultar horário em cada linha">
+              <input type="checkbox" id="chkMonTs" />🕒
+            </label>
+            <label id="lblMonScroll" class="mon-icon-toggle active" title="Auto-rolar terminal para o final">
+              <input type="checkbox" id="chkMonScroll" checked />⤓
+            </label>
+          </div>
         </div>
         <div id="serialMonOutput" style="min-height:280px; max-height:460px;"></div>
         <div class="serial-input-bar">
@@ -565,6 +686,9 @@
           <select id="boardSelect">
             <option value="esp32">ESP32 DevKit (Clássico / WROOM-32)</option>
             <option value="esp32s3">ESP32-S3 DevKit</option>
+            <option value="esp32s2">ESP32-S2 Mini (LOLIN S2 Mini)</option>
+            <option value="esp32c3">ESP32-C3 (SuperMini / DevKit)</option>
+            <option value="esp32c6">ESP32-C6 DevKit / SuperMini</option>
           </select>
         </div>
         <div>
@@ -596,8 +720,8 @@
           <summary>📦 Como gerar os arquivos .bin na Arduino IDE?</summary>
           <div style="margin-top: 8px; font-size: 0.83rem; color: var(--muted); line-height: 1.55;">
             <ol style="margin: 4px 0 0 18px; padding: 0;">
-              <li>Abra o projeto (ex: <code>Datalogger_V_2_7_0.ino</code> ou qualquer outro código ESP32) na <strong>Arduino IDE</strong>.</li>
-              <li>Em <strong>Ferramentas → Placa</strong>, escolha o modelo correto (<strong>ESP32 Dev Module</strong> ou <strong>ESP32S3 Dev Module</strong>).</li>
+              <li>Abra o projeto (ex: <code>Datalogger_V_2_8_0.ino</code> ou qualquer outro código ESP32) na <strong>Arduino IDE</strong>.</li>
+              <li>Em <strong>Ferramentas → Placa</strong>, escolha o modelo correto (<strong>ESP32 Dev Module</strong>, <strong>ESP32S3 Dev Module</strong>, <strong>LOLIN S2 Mini</strong>, <strong>ESP32C3 Dev Module</strong> ou <strong>ESP32C6 Dev Module</strong>).</li>
               <li>No menu superior, clique em <strong>Rascunho (Sketch) → Exportar Binário Compilado</strong> (<code>Ctrl + Alt + S</code>).</li>
               <li>Ao terminar, abra a pasta <code>build/</code> gerada dentro da pasta do seu código:
                 <ul style="margin: 4px 0 0 16px;">
@@ -733,9 +857,9 @@
       <div class="progress-wrap">
         <div class="progress-fill" id="progressBar"></div>
       </div>
-      <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--muted);">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.86rem; color:var(--muted); margin-top:4px;">
         <span id="progressLabel">Aguardando conexão com a placa...</span>
-        <span id="progressPct">0%</span>
+        <span id="progressPct" style="font-weight:700; color:var(--text);">0%</span>
       </div>
 
       <pre id="terminalLog">Pronto. Clique em "Conectar Placa USB" para iniciar.</pre>
@@ -943,6 +1067,7 @@
     let transport = null;
     let esploader = null;
     let connectedPort = null;
+    let lastSelectedPort = null;
     let currentLayout = null;
 
     if (!("serial" in navigator) || !window.isSecureContext) {
@@ -1102,7 +1227,7 @@
       const custom = parseCustomFiles();
       const isMerged = custom.hasFiles && custom.isMerged;
       const layoutOk = isMerged || (custom.hasFiles && currentLayout && currentLayout.valid);
-      el.btnFlash.disabled = !(esploader && custom.hasFiles && layoutOk);
+      el.btnFlash.disabled = !((esploader || lastSelectedPort) && custom.hasFiles && layoutOk);
     }
 
     // Eventos da UI de partições
@@ -1233,6 +1358,9 @@
 
         let profileKey = "esp32";
         if (chipUpper.includes("S3")) profileKey = "esp32s3";
+        else if (chipUpper.includes("S2")) profileKey = "esp32s2";
+        else if (chipUpper.includes("C3")) profileKey = "esp32c3";
+        else if (chipUpper.includes("C6")) profileKey = "esp32c6";
         el.boardSelect.value = profileKey;
 
         let flashNum = 4;
@@ -1284,38 +1412,62 @@
     }
 
     el.btnUsbConnect.addEventListener("click", async () => {
+      let port;
       try {
-        lastSelectedPort = await navigator.serial.requestPort();
-        const chipBridge = describeUsbPort(lastSelectedPort);
-        const tag = chipBridge ? `Conectado — ${chipBridge}` : "Conectado";
-
-        el.usbGateStatus.innerHTML = `<span style="color:#15803d; font-weight:700;">(${tag})</span>`;
-        el.btnUsbConnect.style.display = "none";
-        el.btnUsbDisconnect.style.display = "inline-flex";
-        el.modeSwitcher.style.display = "grid";
-
-        // Inicia direto no Serial Monitor com a porta já conectada
-        await setMainMode("monitor");
-        await startSerialMonitor();
+        port = await navigator.serial.requestPort();
       } catch (err) {
         el.usbGateStatus.textContent = "⚠️ Nenhuma porta selecionada (" + err.message + ").";
+        return;
+      }
+
+      lastSelectedPort = port;
+      const chipBridge = describeUsbPort(lastSelectedPort);
+      const tag = chipBridge ? `Conectado — ${chipBridge}` : "Conectado";
+
+      el.usbGateStatus.innerHTML = `<span style="color:#15803d; font-weight:700;">(${tag})</span>`;
+      el.btnUsbConnect.style.display = "none";
+      el.btnUsbDisconnect.style.display = "inline-flex";
+      el.modeSwitcher.style.display = "grid";
+
+      try {
+        // Inicia direto no Serial Monitor com a porta já conectada
+        await setMainMode("monitor");
+      } catch (err) {
+        monAppend(`\n❌ Erro ao iniciar Serial Monitor: ${err.message}\n`);
+        el.usbGateStatus.innerHTML = `<span style="color:#b45309; font-weight:700;">(${tag} — erro ao abrir monitor: ${err.message})</span>`;
       }
     });
 
-    el.btnUsbDisconnect.addEventListener("click", async () => {
+    async function resetUsbDisconnectedUI(statusMsg, closePopup) {
       await stopSerialMonitor();
       await releaseFlasherLoader();
-      if (popupWin && !popupWin.closed) popupWin.close();
+      if (closePopup && popupWin && !popupWin.closed) popupWin.close();
       lastSelectedPort = null;
       activeMainMode = null;
 
-      el.usbGateStatus.textContent = "";
+      el.usbGateStatus.textContent = statusMsg || "";
       el.btnUsbConnect.style.display = "inline-flex";
       el.btnUsbDisconnect.style.display = "none";
       el.modeSwitcher.style.display = "none";
       modeEl.secMonitor.style.display = "none";
       modeEl.secFlasher.style.display = "none";
+      if (typeof updateFlashButtonState === "function") updateFlashButtonState();
+    }
+
+    el.btnUsbDisconnect.addEventListener("click", async () => {
+      await resetUsbDisconnectedUI("", true);
     });
+
+    if ("serial" in navigator) {
+      navigator.serial.addEventListener("disconnect", async (event) => {
+        if (lastSelectedPort && (event.target === lastSelectedPort || event.target === monPort || event.target === connectedPort)) {
+          monKeepReading = false;
+          monAppend("\n🔌 Cabo USB desconectado. Sessão encerrada com segurança.\n");
+          log("🔌 Cabo USB desconectado.");
+          await resetUsbDisconnectedUI("🔌 Cabo USB desconectado — conecte novamente para continuar.", false);
+        }
+      });
+    }
 
     // =========================================================================
     // 5. DOWNLOAD DOS BINÁRIOS & GRAVAÇÃO NA FLASH
@@ -1331,7 +1483,13 @@
     }
 
     el.btnFlash.addEventListener("click", async () => {
-      if (!esploader) return;
+      if (!esploader && !lastSelectedPort) return;
+
+      const eraseAll = !!el.chkErase.checked;
+      const confirmMsg = eraseAll
+        ? "⚠️ ATENÇÃO: 'Apagar toda a memória Flash' está marcado!\n\nIsso vai APAGAR todas as configurações, Wi-Fi e dados salvos no LittleFS.\n\nDeseja confirmar a gravação?"
+        : "Confirmar a gravação do firmware selecionado na placa?";
+      if (!confirm(confirmMsg)) return;
 
       el.btnFlash.disabled = true;
       el.missingBinAlert.classList.remove("show");
@@ -1339,9 +1497,15 @@
       el.progressPct.textContent = "0%";
 
       try {
+        if (!esploader) {
+          el.progressLabel.textContent = "Re-sincronizando com o chip para nova gravação...";
+          await connectFlasherLoader();
+          if (!esploader) throw new Error("Não foi possível re-sincronizar com a placa. Clique em 'Redetectar Chip'.");
+        }
         const boardKey = el.boardSelect.value;
         const boardCfg = manifest?.boards?.[boardKey] || {};
-        const bootloaderOffset = boardCfg.bootloaderOffset || (boardKey === "esp32s3" ? "0x0" : "0x1000");
+        const defaultBootOffsets = { esp32: "0x1000", esp32s2: "0x1000", esp32s3: "0x0", esp32c3: "0x0", esp32c6: "0x0" };
+        const bootloaderOffset = boardCfg.bootloaderOffset || defaultBootOffsets[boardKey] || "0x1000";
         const partitionsOffset = boardCfg.partitionsOffset || "0x8000";
         const bootApp0Offset = boardCfg.bootApp0Offset || "0xE000";
         const appOffset = boardCfg.appOffset || "0x10000";
@@ -1394,11 +1558,12 @@
           eraseAll: el.chkErase.checked,
           compress: true,
           reportProgress: (fileIndex, written, total) => {
-            const globalWritten = (completedBefore[fileIndex] || 0) + written;
+            const frac = total > 0 ? Math.min(1, written / total) : 0;
+            const globalWritten = (completedBefore[fileIndex] || 0) + (frac * fileArray[fileIndex].data.length);
             const pct = Math.min(100, Math.round((globalWritten / totalBytesAll) * 100));
             el.progressBar.style.width = pct + "%";
             el.progressPct.textContent = pct + "%";
-            el.progressLabel.textContent = `Gravando bloco ${fileIndex + 1}/${fileArray.length} (${pct}%)...`;
+            el.progressLabel.textContent = `Gravando bloco ${fileIndex + 1} de ${fileArray.length}...`;
           }
         });
 
@@ -1412,6 +1577,8 @@
           await transport.setRTS(false);
         }
 
+        // Após hardReset, o ESP voltou ao app normal: libera o loader para permitir regravação limpa
+        await releaseFlasherLoader();
         el.progressBar.style.width = "100%";
         el.progressPct.textContent = "100%";
         el.progressLabel.textContent = "✅ Gravação concluída com sucesso! A placa já foi reiniciada.";
@@ -1437,7 +1604,6 @@
     // =========================================================================
     // 6. SERIAL MONITOR FLUTUANTE ARRASTÁVEL (WEB SERIAL)
     // =========================================================================
-    let lastSelectedPort = null;
     let monPort = null;
     let monReader = null;
     let monKeepReading = false;
@@ -1446,6 +1612,7 @@
     let monHistory = []; // [{ ts: "HH:MM:SS.mmm", text: "..." }]
     let monPartial = "";
     let monCurrentLineEl = null;
+    const detectedHosts = new Map(); // key (href) -> { label, href }
 
     const monEl = {
       baud: document.getElementById("serialMonBaud"),
@@ -1456,11 +1623,110 @@
       btnClear: document.getElementById("btnMonClear"),
       btnSave: document.getElementById("btnMonSave"),
       chkTs: document.getElementById("chkMonTs"),
+      lblTs: document.getElementById("lblMonTs"),
       chkScroll: document.getElementById("chkMonScroll"),
+      lblScroll: document.getElementById("lblMonScroll"),
+      ipMenuWrap: document.getElementById("ipMenuWrap"),
+      btnIpMenu: document.getElementById("btnIpMenu"),
+      ipDropdown: document.getElementById("ipDropdown"),
       output: document.getElementById("serialMonOutput"),
       input: document.getElementById("serialMonInput"),
       btnSend: document.getElementById("btnMonSend")
     };
+
+    function isValidHostMatch(token) {
+      if (!token) return null;
+      if (/^https?:\/\//i.test(token)) {
+        const clean = token.replace(/[.,;:!?)\]]+$/, "");
+        return { label: clean, href: clean, copyText: clean };
+      }
+      if (/^[a-z0-9-]+\.local(?::\d{1,5})?$/i.test(token)) {
+        return { label: token, href: `http://${token}`, copyText: token };
+      }
+      const m = token.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?::(\d{1,5}))?$/);
+      if (!m) return null;
+      const octs = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+      if (octs.some((o) => o < 0 || o > 255)) return null;
+      // Ignora máscara de sub-rede óbvia (255.255.x.x) e 0.0.0.0
+      if ((octs[0] === 255 && octs[1] === 255) || octs.every((o) => o === 0)) return null;
+      return { label: token, href: `http://${token}`, copyText: token };
+    }
+
+    function copyTextWithFeedback(text, btn) {
+      const done = () => {
+        if (!btn) return;
+        const old = btn.textContent;
+        btn.textContent = "✔";
+        setTimeout(() => { btn.textContent = old; }, 1100);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+    }
+
+    function registerHostsFromText(text) {
+      const re = /(https?:\/\/[^\s<>"'|;,\)\]]+|[a-z0-9-]+\.local(?::\d{1,5})?|\b(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?\b)/gi;
+      let changed = false;
+      let match;
+      while ((match = re.exec(text)) !== null) {
+        const info = isValidHostMatch(match[1]);
+        if (!info) continue;
+        if (detectedHosts.has(info.href)) detectedHosts.delete(info.href);
+        detectedHosts.set(info.href, info);
+        changed = true;
+      }
+      if (changed) refreshIpMenus();
+    }
+
+    function renderIpDropdownInto(doc, wrapEl, btnEl, dropEl) {
+      if (!wrapEl || !btnEl || !dropEl) return;
+      const count = detectedHosts.size;
+      wrapEl.style.display = count > 0 ? "inline-block" : "none";
+      btnEl.textContent = `🌐 IPs (${count}) ▾`;
+      if (count === 0) {
+        dropEl.classList.remove("open");
+        dropEl.innerHTML = "";
+        return;
+      }
+      dropEl.innerHTML = "";
+      const items = Array.from(detectedHosts.values()).reverse();
+      for (const info of items) {
+        const row = doc.createElement("div");
+        row.className = "ip-item";
+        const a = doc.createElement("a");
+        a.href = info.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = info.label;
+        a.title = `Abrir ${info.href} em nova aba`;
+        const cp = doc.createElement("button");
+        cp.type = "button";
+        cp.textContent = "📋";
+        cp.title = `Copiar ${info.copyText}`;
+        cp.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyTextWithFeedback(info.copyText, cp);
+        });
+        row.appendChild(a);
+        row.appendChild(cp);
+        dropEl.appendChild(row);
+      }
+    }
+
+    function refreshIpMenus() {
+      renderIpDropdownInto(document, monEl.ipMenuWrap, monEl.btnIpMenu, monEl.ipDropdown);
+      if (popupWin && !popupWin.closed) {
+        const pd = popupWin.document;
+        renderIpDropdownInto(pd, pd.getElementById("pIpWrap"), pd.getElementById("pIpBtn"), pd.getElementById("pIpDrop"));
+      }
+    }
 
     function formatTimeNow() {
       const d = new Date();
@@ -1478,7 +1744,44 @@
       spTs.className = "mon-ts";
       spTs.textContent = `${item.ts} -> `;
       const spTxt = doc.createElement("span");
-      spTxt.textContent = item.text;
+
+      const re = /(https?:\/\/[^\s<>"'|;,\)\]]+|[a-z0-9-]+\.local(?::\d{1,5})?|\b(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?\b)/gi;
+      const str = item.text || "";
+      let lastIdx = 0;
+      let match;
+      while ((match = re.exec(str)) !== null) {
+        const info = isValidHostMatch(match[1]);
+        if (!info) continue;
+        if (match.index > lastIdx) {
+          spTxt.appendChild(doc.createTextNode(str.slice(lastIdx, match.index)));
+        }
+        const a = doc.createElement("a");
+        a.className = "mon-link";
+        a.href = info.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = info.label;
+        a.title = `Abrir ${info.href} em nova aba`;
+        spTxt.appendChild(a);
+
+        const cp = doc.createElement("button");
+        cp.type = "button";
+        cp.className = "mon-copy";
+        cp.textContent = "📋";
+        cp.title = `Copiar ${info.copyText}`;
+        cp.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          copyTextWithFeedback(info.copyText, cp);
+        });
+        spTxt.appendChild(cp);
+
+        lastIdx = match.index + info.label.length;
+      }
+      if (lastIdx < str.length) {
+        spTxt.appendChild(doc.createTextNode(str.slice(lastIdx)));
+      }
+
       div.appendChild(spTs);
       div.appendChild(spTxt);
       return div;
@@ -1522,6 +1825,8 @@
       monHistory = [];
       monPartial = "";
       monCurrentLineEl = null;
+      detectedHosts.clear();
+      refreshIpMenus();
       monEl.output.innerHTML = "";
       syncPopupAll();
     }
@@ -1542,12 +1847,16 @@
           }
         }
         if (i < parts.length - 1) {
-          // Fecha a linha atual e registra timestamp definitivo
+          // Fecha a linha atual, registra timestamp definitivo e renderiza links de IP
           const ts = monCurrentLineEl ? monCurrentLineEl.firstChild.textContent.replace(" -> ", "") : formatTimeNow();
           const item = { ts, text: monPartial };
           monHistory.push(item);
-          if (!monCurrentLineEl) {
-            monEl.output.appendChild(buildLineDom(document, item));
+          registerHostsFromText(monPartial);
+          const richLine = buildLineDom(document, item);
+          if (monCurrentLineEl) {
+            monEl.output.replaceChild(richLine, monCurrentLineEl);
+          } else {
+            monEl.output.appendChild(richLine);
           }
           monPartial = "";
           monCurrentLineEl = null;
@@ -1608,27 +1917,50 @@
                 }
               }
             } catch (readErr) {
-              if (monKeepReading) monAppend(`\n⚠️ Leitura interrompida: ${readErr.message}\n`);
+              const errName = readErr?.name || "";
+              const errMsg = readErr?.message || "";
+              const isLost = errName === "NetworkError" || errName === "NotFoundError" || /lost|disconnect|removed|closed/i.test(errMsg);
+              if (monKeepReading) {
+                monKeepReading = false;
+                if (isLost) {
+                  monAppend("\n🔌 Dispositivo USB desconectado.\n");
+                  resetUsbDisconnectedUI("🔌 Cabo USB desconectado — conecte novamente para continuar.", false);
+                } else {
+                  monAppend(`\n⚠️ Leitura interrompida: ${errMsg}\n`);
+                  setMonUiConnected(false);
+                }
+              }
+              break;
             } finally {
               try { monReader.releaseLock(); } catch (_) {}
               monReader = null;
             }
+            if (!monKeepReading) break;
           }
         })();
-        await monReadLoopPromise;
+        // Não dá await em monReadLoopPromise aqui para não travar troca de aba ou botão Parar
       } catch (err) {
         monAppend(`\n❌ Erro ao abrir Serial Monitor: ${err.message}\n`);
         await stopSerialMonitor();
       }
     }
 
+    let isStoppingMonitor = false;
     async function stopSerialMonitor() {
+      if (isStoppingMonitor) return;
+      isStoppingMonitor = true;
       monKeepReading = false;
+      setMonUiConnected(false);
       try {
         if (monReader) await monReader.cancel();
       } catch (_) {}
       try {
-        if (monReadLoopPromise) await monReadLoopPromise;
+        if (monReadLoopPromise) {
+          await Promise.race([
+            monReadLoopPromise,
+            new Promise((r) => setTimeout(r, 800))
+          ]);
+        }
       } catch (_) {}
       monReadLoopPromise = null;
       try {
@@ -1637,6 +1969,7 @@
         }
       } catch (_) {}
       monPort = null;
+      isStoppingMonitor = false;
       setMonUiConnected(false);
     }
 
@@ -1708,6 +2041,23 @@
   .mon-line { min-height: 1.2em; }
   .mon-ts { display: none; color: #64748b; user-select: none; }
   .show-ts .mon-ts { display: inline; }
+  .mon-link { color: #38bdf8; text-decoration: underline; cursor: pointer; }
+  .mon-link:hover { color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border-radius: 3px; }
+  .mon-copy { background: transparent; border: 0; color: #94a3b8; padding: 0 3px; margin: 0 2px 0 1px; font-size: 0.76rem; cursor: pointer; }
+  .mon-copy:hover { color: #f8fafc; }
+  .icon-btn { padding: 6px 8px; font-size: 0.88rem; line-height: 1; }
+  .icon-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 5px 8px; border-radius: 6px; background: #18253d; color: #94a3b8; border: 1px solid #263654; cursor: pointer; user-select: none; font-size: 0.88rem; line-height: 1; }
+  .icon-toggle input { display: none; }
+  .icon-toggle.active { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
+  .right-tools { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+  .ip-menu-wrap { position: relative; display: none; }
+  .ip-dropdown { display: none; position: absolute; top: calc(100% + 4px); right: 0; min-width: 225px; max-height: 220px; overflow-y: auto; background: #16233a; border: 1px solid #334155; border-radius: 8px; box-shadow: 0 10px 26px rgba(0,0,0,0.45); padding: 5px; z-index: 60; }
+  .ip-dropdown.open { display: block; }
+  .ip-item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 7px; border-radius: 6px; font-family: Consolas, monospace; font-size: 0.8rem; }
+  .ip-item:hover { background: #1e293b; }
+  .ip-item a { color: #38bdf8; text-decoration: none; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .ip-item a:hover { text-decoration: underline; }
+  .ip-item button { padding: 3px 6px; font-size: 0.76rem; }
   .inp { padding: 8px 12px; background: #111b2e; border-top: 1px solid #263654; display: flex; gap: 8px; }
   .inp input { flex: 1; }
 </style>
@@ -1723,15 +2073,17 @@
       <option value="921600">921600 bps</option>
     </select>
     <button id="pToggle" class="pri">▶ Conectar</button>
-    <button id="pReset" disabled>🔄 Reset ESP</button>
-    <button id="pClear">🧹 Limpar</button>
-    <button id="pSave">💾 Salvar .txt</button>
-    <label style="margin-left:auto; font-size:0.8rem; display:flex; align-items:center; gap:4px; cursor:pointer;">
-      <input type="checkbox" id="pTs" /> 🕒 Hora
-    </label>
-    <label style="font-size:0.8rem; display:flex; align-items:center; gap:4px; cursor:pointer;">
-      <input type="checkbox" id="pScroll" checked /> Auto-rolar
-    </label>
+    <button id="pReset" disabled title="Reiniciar placa (Reset)">🔄 Reset</button>
+    <button id="pClear" class="icon-btn" title="Limpar terminal">🧹</button>
+    <button id="pSave" class="icon-btn" title="Salvar log (.txt)">💾</button>
+    <div class="right-tools">
+      <div id="pIpWrap" class="ip-menu-wrap">
+        <button id="pIpBtn" type="button" title="IPs / endereços detectados">🌐 IPs (0) ▾</button>
+        <div id="pIpDrop" class="ip-dropdown"></div>
+      </div>
+      <label id="pTsLbl" class="icon-toggle" title="Mostrar/ocultar horário"><input type="checkbox" id="pTs" />🕒</label>
+      <label id="pScrollLbl" class="icon-toggle active" title="Auto-rolar"><input type="checkbox" id="pScroll" checked />⤓</label>
+    </div>
   </div>
   <div id="pOut"></div>
   <div class="inp">
@@ -1745,15 +2097,30 @@
       const pd = popupWin.document;
       pd.getElementById("pBaud").value = currentBaud;
       pd.getElementById("pTs").checked = monEl.chkTs.checked;
+      pd.getElementById("pTsLbl").classList.toggle("active", monEl.chkTs.checked);
+      pd.getElementById("pScroll").checked = monEl.chkScroll.checked;
+      pd.getElementById("pScrollLbl").classList.toggle("active", monEl.chkScroll.checked);
       pd.getElementById("pBaud").addEventListener("change", (e) => {
         monEl.baud.value = e.target.value;
         monEl.baud.dispatchEvent(new Event("change"));
       });
       pd.getElementById("pTs").addEventListener("change", (e) => {
         monEl.chkTs.checked = e.target.checked;
+        monEl.lblTs.classList.toggle("active", e.target.checked);
+        pd.getElementById("pTsLbl").classList.toggle("active", e.target.checked);
         monEl.output.classList.toggle("show-ts", monEl.chkTs.checked);
         syncPopupAll();
       });
+      pd.getElementById("pScroll").addEventListener("change", (e) => {
+        monEl.chkScroll.checked = e.target.checked;
+        monEl.lblScroll.classList.toggle("active", e.target.checked);
+        pd.getElementById("pScrollLbl").classList.toggle("active", e.target.checked);
+      });
+      pd.getElementById("pIpBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        pd.getElementById("pIpDrop").classList.toggle("open");
+      });
+      pd.addEventListener("click", () => pd.getElementById("pIpDrop").classList.remove("open"));
       pd.getElementById("pToggle").addEventListener("click", toggleSerialMonitor);
       pd.getElementById("pReset").addEventListener("click", () => resetEspFromMonitor());
       pd.getElementById("pClear").addEventListener("click", clearSerialHistory);
@@ -1767,6 +2134,7 @@
         if (e.key === "Enter") pd.getElementById("pSend").click();
       });
 
+      refreshIpMenus();
       syncPopupAll();
       syncPopupState(monKeepReading);
       if (!monKeepReading) startSerialMonitor();
@@ -1780,23 +2148,29 @@
     };
     let activeMainMode = null;
 
+    let modeSwitching = false;
     async function setMainMode(mode) {
-      if (!lastSelectedPort) return;
+      if (!lastSelectedPort || modeSwitching) return;
+      modeSwitching = true;
       activeMainMode = mode;
-      if (mode === "monitor") {
-        await releaseFlasherLoader();
-        modeEl.btnMonitor.className = "mode-btn active";
-        modeEl.btnFlasher.className = "mode-btn";
-        modeEl.secMonitor.style.display = "block";
-        modeEl.secFlasher.style.display = "none";
-        if (!monKeepReading) await startSerialMonitor();
-      } else {
-        await stopSerialMonitor();
-        modeEl.btnMonitor.className = "mode-btn";
-        modeEl.btnFlasher.className = "mode-btn active-flasher";
-        modeEl.secMonitor.style.display = "none";
-        modeEl.secFlasher.style.display = "block";
-        await connectFlasherLoader();
+      try {
+        if (mode === "monitor") {
+          modeEl.btnMonitor.className = "mode-btn active";
+          modeEl.btnFlasher.className = "mode-btn";
+          modeEl.secMonitor.style.display = "block";
+          modeEl.secFlasher.style.display = "none";
+          await releaseFlasherLoader();
+          if (!monKeepReading) await startSerialMonitor();
+        } else {
+          modeEl.btnMonitor.className = "mode-btn";
+          modeEl.btnFlasher.className = "mode-btn active-flasher";
+          modeEl.secMonitor.style.display = "none";
+          modeEl.secFlasher.style.display = "block";
+          await stopSerialMonitor();
+          await connectFlasherLoader();
+        }
+      } finally {
+        modeSwitching = false;
       }
     }
 
@@ -1809,12 +2183,29 @@
     monEl.btnToggle.addEventListener("click", toggleSerialMonitor);
     monEl.btnReset.addEventListener("click", resetEspFromMonitor);
     monEl.btnClear.addEventListener("click", clearSerialHistory);
+    monEl.btnIpMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
+      monEl.ipDropdown.classList.toggle("open");
+    });
+    document.addEventListener("click", () => monEl.ipDropdown.classList.remove("open"));
     monEl.chkTs.addEventListener("change", () => {
+      monEl.lblTs.classList.toggle("active", monEl.chkTs.checked);
       monEl.output.classList.toggle("show-ts", monEl.chkTs.checked);
       if (popupWin && !popupWin.closed) {
         const pTs = popupWin.document.getElementById("pTs");
+        const pTsLbl = popupWin.document.getElementById("pTsLbl");
         if (pTs) pTs.checked = monEl.chkTs.checked;
+        if (pTsLbl) pTsLbl.classList.toggle("active", monEl.chkTs.checked);
         syncPopupAll();
+      }
+    });
+    monEl.chkScroll.addEventListener("change", () => {
+      monEl.lblScroll.classList.toggle("active", monEl.chkScroll.checked);
+      if (popupWin && !popupWin.closed) {
+        const pScroll = popupWin.document.getElementById("pScroll");
+        const pScrollLbl = popupWin.document.getElementById("pScrollLbl");
+        if (pScroll) pScroll.checked = monEl.chkScroll.checked;
+        if (pScrollLbl) pScrollLbl.classList.toggle("active", monEl.chkScroll.checked);
       }
     });
     monEl.btnSave.addEventListener("click", () => {
