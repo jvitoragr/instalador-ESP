@@ -582,6 +582,92 @@
       border-color: #16a34a;
       box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.25);
     }
+    .help-q-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      border: none;
+      cursor: pointer;
+      margin-left: 6px;
+      padding: 0;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .help-q-btn:hover { background: #b91c1c; }
+    .drop-zone {
+      border: 2px dashed #60a5fa;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .drop-zone:hover, .drop-zone.drag-active {
+      background: #eff6ff;
+      border-color: #16a34a;
+    }
+    .file-checklist {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+    .file-item-ok {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .file-item-miss {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .file-item-ignored {
+      margin-top: 4px;
+      background: #f1f5f9;
+      border: 1px dashed #cbd5e1;
+      color: #64748b;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      color: #0f172a;
+      max-width: 620px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
   </style>
 </head>
 
@@ -694,6 +780,8 @@
         <div>
           <label for="baudSelect">Velocidade de Gravação (Baud Rate)</label>
           <select id="baudSelect">
+            <option value="2000000">2000000 bps (Máx — USB Nativo / experimental)</option>
+            <option value="1500000">1500000 bps (Ultra — S3/C3/S2 USB Nativo)</option>
             <option value="921600" selected>921600 bps (Padrão / Mais rápido)</option>
             <option value="460800">460800 bps (Intermediário)</option>
             <option value="115200">115200 bps (Modo seguro p/ cabos longos)</option>
@@ -702,55 +790,58 @@
       </div>
 
       <div style="margin-top: 14px;">
-        <label>Modo de Gravação</label>
-        <div class="mode-switcher" style="margin-bottom: 10px;">
+        <label style="display:inline-flex; align-items:center;">
+          Modo de Gravação
+          <button type="button" id="btnModeHelp" class="help-q-btn" title="Clique para ver a diferença entre Modo Simples/Avançado e como gerar os .bin na Arduino IDE">?</button>
+        </label>
+        <div class="mode-switcher" style="margin-top:6px; margin-bottom: 10px;">
           <button type="button" id="btnFlashSimple" class="mode-btn active" style="padding:9px 12px; font-size:0.88rem;">🟢 Modo Simples (1 arquivo .merged.bin)</button>
           <button type="button" id="btnFlashAdvanced" class="mode-btn" style="padding:9px 12px; font-size:0.88rem;">🛠️ Modo Avançado (3 arquivos + Partição)</button>
         </div>
-        <details style="margin-bottom: 10px;">
-          <summary>❓ Qual a diferença entre Modo Simples e Modo Avançado?</summary>
-          <div style="margin-top: 8px; font-size: 0.83rem; color: var(--muted); line-height: 1.5;">
-            <ul style="margin: 4px 0 0 18px; padding: 0;">
-              <li><strong>Modo Simples (1 arquivo):</strong> Você escolhe apenas o arquivo <code>*.merged.bin</code>. Ele já vem completo (bootloader + tabela de partições + firmware) e é gravado direto em <code>0x0</code>, sem precisar configurar memória.</li>
-              <li><strong>Modo Avançado (3 arquivos):</strong> Você escolhe <code>*.ino.bootloader.bin</code>, <code>boot_app0.bin</code> e <code>*.ino.bin</code> separados. Permite ajustar o tamanho do <strong>LittleFS</strong> na hora (gerando uma nova tabela de partições em <code>0x8000</code>).</li>
-            </ul>
+      </div>
+
+      <div class="drop-zone" id="binDropZone" tabindex="0">
+        <div style="font-size:1.35rem; margin-bottom:2px;">📁</div>
+        <div id="dropZoneTitle" style="font-weight:700; color:#0f172a; font-size:0.9rem;">Clique aqui ou arraste os arquivos .bin da pasta build/</div>
+        <div id="dropZoneSub" style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Pode selecionar todos os arquivos juntos — o sistema filtra automaticamente conforme o modo escolhido.</div>
+        <input type="file" id="fileCustomBins" accept=".bin" multiple style="display:none;" />
+        <input type="file" id="fileSimpleMerged" accept=".bin" multiple style="display:none;" />
+      </div>
+
+      <div id="binFileSummary" class="file-checklist"></div>
+
+      <div id="boxSimpleMerged" style="margin-top: 10px; padding: 10px 12px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px;">
+        <label for="urlSimpleMerged">🌐 Ou cole o link direto do GitHub (Raw / Blob) para baixar automaticamente:</label>
+        <input type="text" id="urlSimpleMerged" placeholder="https://raw.githubusercontent.com/.../Datalogger_V_2_8_0.ino.merged.bin" />
+        <div id="simpleMergedSummary" style="display:none;"></div>
+      </div>
+
+      <div id="boxAdvancedBins" style="display:none;">
+        <div id="customBinsSummary" style="display:none;"></div>
+      </div>
+
+      <!-- MODAL ÚNICO DE AJUDA (MODO + ARDUINO IDE) -->
+      <div id="modeHelpModal" class="modal-backdrop" onclick="if(event.target===this)this.style.display='none'">
+        <div class="modal-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:8px; margin-bottom:10px;">
+            <b style="font-size:1rem;">❓ Ajuda: Modos de Gravação &amp; Arquivos .bin</b>
+            <button type="button" onclick="document.getElementById('modeHelpModal').style.display='none'" style="background:#e2e8f0; color:#0f172a; border:none; border-radius:6px; padding:4px 10px; font-weight:700; cursor:pointer;">✖ Fechar</button>
           </div>
-        </details>
-        <details style="margin-bottom: 10px;">
-          <summary>📦 Como gerar os arquivos .bin na Arduino IDE?</summary>
-          <div style="margin-top: 8px; font-size: 0.83rem; color: var(--muted); line-height: 1.55;">
-            <ol style="margin: 4px 0 0 18px; padding: 0;">
-              <li>Abra o projeto (ex: <code>Datalogger_V_2_8_0.ino</code> ou qualquer outro código ESP32) na <strong>Arduino IDE</strong>.</li>
-              <li>Em <strong>Ferramentas → Placa</strong>, escolha o modelo correto (<strong>ESP32 Dev Module</strong>, <strong>ESP32S3 Dev Module</strong>, <strong>LOLIN S2 Mini</strong>, <strong>ESP32C3 Dev Module</strong> ou <strong>ESP32C6 Dev Module</strong>).</li>
-              <li>No menu superior, clique em <strong>Rascunho (Sketch) → Exportar Binário Compilado</strong> (<code>Ctrl + Alt + S</code>).</li>
-              <li>Ao terminar, abra a pasta <code>build/</code> gerada dentro da pasta do seu código:
-                <ul style="margin: 4px 0 0 16px;">
-                  <li><strong>Modo Simples:</strong> selecione apenas o arquivo <code>*.ino.merged.bin</code>.</li>
-                  <li><strong>Modo Avançado:</strong> selecione os 3 arquivos juntos (<code>*.ino.bootloader.bin</code>, <code>boot_app0.bin</code> e <code>*.ino.bin</code>).</li>
-                </ul>
-              </li>
+          <div style="font-size:0.86rem; line-height:1.55; color:#334155;">
+            <p style="margin:0 0 6px 0;"><b>1. Diferença entre os modos:</b></p>
+            <ul style="margin:0 0 12px 18px; padding:0;">
+              <li><strong>Modo Simples (1 arquivo):</strong> usa apenas o <code>*.merged.bin</code>, gravado completo em <code>0x0</code> com a tabela de partições que já veio compilada nele.</li>
+              <li><strong>Modo Avançado (3 arquivos + Partição):</strong> usa <code>*.ino.bootloader.bin</code>, <code>boot_app0.bin</code> e <code>*.ino.bin</code> separados, permitindo redimensionar o <strong>LittleFS</strong> na hora.</li>
+              <li>💡 <em>Dica:</em> você pode selecionar ou arrastar todos os arquivos da pasta <code>build/</code> juntos — o sistema seleciona só os necessários e ignora os extras.</li>
+            </ul>
+            <p style="margin:0 0 6px 0;"><b>2. Como gerar os arquivos .bin na Arduino IDE:</b></p>
+            <ol style="margin:0 0 0 18px; padding:0;">
+              <li>Abra o projeto (ex: <code>Datalogger_V_2_8_0.ino</code>) na <strong>Arduino IDE</strong>.</li>
+              <li>Em <strong>Ferramentas → Placa</strong>, selecione o modelo correto (ESP32 DevKit, S3, S2 Mini, C3 ou C6).</li>
+              <li>Clique em <strong>Rascunho (Sketch) → Exportar Binário Compilado</strong> (<code>Ctrl + Alt + S</code>) e abra a pasta <code>build/</code> gerada.</li>
             </ol>
           </div>
-        </details>
-      </div>
-
-      <div id="boxSimpleMerged" style="padding: 12px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px;">
-        <label for="fileSimpleMerged">📁 Selecionar arquivo único (*.merged.bin)</label>
-        <input type="file" id="fileSimpleMerged" accept=".bin" multiple />
-        <div style="margin-top: 10px;">
-          <label for="urlSimpleMerged">🌐 Ou cole o link direto do GitHub (Raw / Blob) para baixar automaticamente:</label>
-          <input type="text" id="urlSimpleMerged" placeholder="https://raw.githubusercontent.com/.../Datalogger_V_2_7_0.ino.merged.bin" />
         </div>
-        <div id="simpleMergedSummary" style="margin-top: 6px; font-size: 0.82rem; color: #15803d; font-weight: 600;">Escolha um arquivo .merged.bin ou cole um link acima para liberar a gravação.</div>
-      </div>
-
-      <div id="boxAdvancedBins" style="display:none; padding: 12px; background: #eff6ff; border: 1px solid #93c5fd; border-radius: 10px;">
-        <label for="fileCustomBins">📁 Selecionar os 3 arquivos .bin da pasta build/</label>
-        <div style="margin-bottom: 8px; font-size: 0.82rem; color: var(--muted);">
-          Selecione juntos: <code>*.ino.bootloader.bin</code>, <code>boot_app0.bin</code> e <code>*.ino.bin</code>.
-        </div>
-        <input type="file" id="fileCustomBins" accept=".bin" multiple />
-        <div id="customBinsSummary" style="margin-top: 6px; font-size: 0.82rem; color: #1d4ed8; font-weight: 600;"></div>
       </div>
     </section>
 
@@ -1117,14 +1208,25 @@
       return u;
     }
 
+    let selectedBinPool = [];
+
+    function setBinPool(fileList) {
+      selectedBinPool = Array.from(fileList || []).filter((f) => f.name.toLowerCase().endsWith(".bin"));
+      const custom = parseCustomFiles();
+      if (custom.hasFiles && !custom.isMerged && custom.firmware) {
+        el.appSizeSelect.value = "auto";
+        maximizeLittleFs();
+      } else {
+        refreshPartitionUI();
+      }
+    }
+
     function parseCustomFiles() {
-      const simpleFiles = Array.from(el.fileSimpleMerged.files || []);
-      const advFiles = Array.from(el.fileCustomBins.files || []);
-      const pool = advFiles.length > 0 ? advFiles : simpleFiles;
+      const pool = selectedBinPool;
 
       if (flashPackagingMode === "simple") {
         const merged = pool.find((f) => f.name.toLowerCase().endsWith(".merged.bin"))
-          || (simpleFiles.length === 1 ? simpleFiles[0] : null);
+          || (pool.length === 1 ? pool[0] : null);
         const url = normalizeGithubUrl(el.urlSimpleMerged.value);
         if (merged) {
           const ignored = pool.filter((f) => f !== merged).map((f) => f.name);
@@ -1153,30 +1255,39 @@
       const isMerged = flashPackagingMode === "simple" || (custom.hasFiles && custom.isMerged);
       el.partitionCard.style.opacity = isMerged ? "0.45" : "1";
 
-      if (flashPackagingMode === "simple") {
-        if (custom.merged) {
-          let msg = `✔ Arquivo selecionado: ${custom.merged.name} (${(custom.merged.size / 1048576).toFixed(2)} MB — será gravado em 0x0)`;
-          if (custom.ignored && custom.ignored.length > 0) msg += ` | ℹ️ Ignorados: ${custom.ignored.length} arquivo(s)`;
-          el.simpleMergedSummary.textContent = msg;
-        } else if (custom.mergedUrl) {
-          el.simpleMergedSummary.textContent = `✔ Link configurado: ${custom.mergedUrl} (será baixado e gravado em 0x0)`;
-        } else {
-          el.simpleMergedSummary.textContent = "Escolha um arquivo .merged.bin (ou selecione os arquivos da pasta build/) ou cole um link acima.";
+      const summaryBox = document.getElementById("binFileSummary");
+      const dropTitle = document.getElementById("dropZoneTitle");
+      if (dropTitle) {
+        dropTitle.textContent = selectedBinPool.length > 0
+          ? `📂 ${selectedBinPool.length} arquivo(s) carregado(s) — clique ou arraste para trocar`
+          : "Clique aqui ou arraste os arquivos .bin da pasta build/";
+      }
+
+      if (summaryBox) {
+        let html = "";
+        if (flashPackagingMode === "simple") {
+          if (custom.merged) {
+            html += `<div class="file-item-ok">✔ Firmware Unificado: ${custom.merged.name} (${(custom.merged.size / 1048576).toFixed(2)} MB — 0x0)</div>`;
+          } else if (custom.mergedUrl) {
+            html += `<div class="file-item-ok">✔ Link GitHub: ${custom.mergedUrl}</div>`;
+          } else if (selectedBinPool.length > 0) {
+            html += `<div class="file-item-miss">❌ Nenhum arquivo *.merged.bin encontrado entre os selecionados.</div>`;
+          }
+        } else if (selectedBinPool.length > 0) {
+          html += custom.bootloader
+            ? `<div class="file-item-ok">✔ Bootloader: ${custom.bootloader.name}</div>`
+            : `<div class="file-item-miss">❌ Bootloader: falta *.ino.bootloader.bin</div>`;
+          html += custom.bootApp0
+            ? `<div class="file-item-ok">✔ boot_app0: ${custom.bootApp0.name}</div>`
+            : `<div class="file-item-miss">❌ boot_app0: falta boot_app0.bin</div>`;
+          html += custom.firmware
+            ? `<div class="file-item-ok">✔ Firmware: ${custom.firmware.name} (${(custom.firmware.size / 1048576).toFixed(2)} MB)</div>`
+            : `<div class="file-item-miss">❌ Firmware: falta *.ino.bin</div>`;
         }
-      } else if ((el.fileCustomBins.files && el.fileCustomBins.files.length > 0) || (el.fileSimpleMerged.files && el.fileSimpleMerged.files.length > 0)) {
-        const parts = [];
-        if (custom.bootloader) parts.push(`✔ Bootloader: ${custom.bootloader.name}`);
-        else parts.push("❌ Falta *bootloader.bin");
-        if (custom.bootApp0) parts.push(`✔ boot_app0: ${custom.bootApp0.name}`);
-        else parts.push("❌ Falta boot_app0.bin");
-        if (custom.firmware) parts.push(`✔ Firmware: ${custom.firmware.name}`);
-        else parts.push("❌ Falta *.ino.bin");
         if (custom.ignored && custom.ignored.length > 0) {
-          parts.push(`ℹ️ Ignorados: ${custom.ignored.join(", ")}`);
+          html += `<div class="file-item-ignored">ℹ️ Ignorados neste modo (${custom.ignored.length}): ${custom.ignored.join(", ")}</div>`;
         }
-        el.customBinsSummary.textContent = parts.join(" | ");
-      } else {
-        el.customBinsSummary.textContent = "Selecione os 3 arquivos .bin (ou todos da pasta build/) acima para liberar a gravação.";
+        summaryBox.innerHTML = html;
       }
 
       const flashMb = parseInt(el.flashCapacitySelect.value, 10) || 4;
@@ -1276,17 +1387,32 @@
       }
     });
     el.fsSizeMb.addEventListener("input", refreshPartitionUI);
-    el.fileSimpleMerged.addEventListener("change", refreshPartitionUI);
+    el.fileSimpleMerged.addEventListener("change", (e) => setBinPool(e.target.files));
     el.urlSimpleMerged.addEventListener("input", refreshPartitionUI);
-    el.fileCustomBins.addEventListener("change", () => {
-      const custom = parseCustomFiles();
-      if (custom.hasFiles && !custom.isMerged && custom.firmware) {
-        el.appSizeSelect.value = "auto";
-        maximizeLittleFs();
-      } else {
-        refreshPartitionUI();
-      }
-    });
+    el.fileCustomBins.addEventListener("change", (e) => setBinPool(e.target.files));
+
+    const dropZoneEl = document.getElementById("binDropZone");
+    if (dropZoneEl) {
+      dropZoneEl.addEventListener("click", () => el.fileCustomBins.click());
+      dropZoneEl.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropZoneEl.classList.add("drag-active");
+      });
+      dropZoneEl.addEventListener("dragleave", () => dropZoneEl.classList.remove("drag-active"));
+      dropZoneEl.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropZoneEl.classList.remove("drag-active");
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+          setBinPool(e.dataTransfer.files);
+        }
+      });
+    }
+    const btnModeHelp = document.getElementById("btnModeHelp");
+    if (btnModeHelp) {
+      btnModeHelp.addEventListener("click", () => {
+        document.getElementById("modeHelpModal").style.display = "flex";
+      });
+    }
 
     document.getElementById("btnMaxFs").addEventListener("click", maximizeLittleFs);
 
