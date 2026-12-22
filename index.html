@@ -736,7 +736,7 @@
 
       <div id="boxSimpleMerged" style="padding: 12px; background: #f0fdf4; border: 1px solid #86efac; border-radius: 10px;">
         <label for="fileSimpleMerged">📁 Selecionar arquivo único (*.merged.bin)</label>
-        <input type="file" id="fileSimpleMerged" accept=".bin" />
+        <input type="file" id="fileSimpleMerged" accept=".bin" multiple />
         <div style="margin-top: 10px;">
           <label for="urlSimpleMerged">🌐 Ou cole o link direto do GitHub (Raw / Blob) para baixar automaticamente:</label>
           <input type="text" id="urlSimpleMerged" placeholder="https://raw.githubusercontent.com/.../Datalogger_V_2_7_0.ino.merged.bin" />
@@ -1118,27 +1118,34 @@
     }
 
     function parseCustomFiles() {
+      const simpleFiles = Array.from(el.fileSimpleMerged.files || []);
+      const advFiles = Array.from(el.fileCustomBins.files || []);
+      const pool = advFiles.length > 0 ? advFiles : simpleFiles;
+
       if (flashPackagingMode === "simple") {
-        const f = el.fileSimpleMerged.files && el.fileSimpleMerged.files[0];
+        const merged = pool.find((f) => f.name.toLowerCase().endsWith(".merged.bin"))
+          || (simpleFiles.length === 1 ? simpleFiles[0] : null);
         const url = normalizeGithubUrl(el.urlSimpleMerged.value);
-        if (f) return { hasFiles: true, isMerged: true, merged: f, mergedUrl: "" };
-        if (url && /^https?:\/\//i.test(url)) return { hasFiles: true, isMerged: true, merged: null, mergedUrl: url };
-        return { hasFiles: false, isMerged: true };
+        if (merged) {
+          const ignored = pool.filter((f) => f !== merged).map((f) => f.name);
+          return { hasFiles: true, isMerged: true, merged, mergedUrl: "", ignored };
+        }
+        if (url && /^https?:\/\//i.test(url)) return { hasFiles: true, isMerged: true, merged: null, mergedUrl: url, ignored: [] };
+        return { hasFiles: false, isMerged: true, ignored: [] };
       }
-      const files = Array.from(el.fileCustomBins.files || []);
-      if (files.length === 0) return { hasFiles: false, isMerged: false };
-      const merged = files.find((f) => f.name.toLowerCase().endsWith(".merged.bin"));
-      if (merged) {
-        return { hasFiles: true, isMerged: true, merged };
-      }
-      const bootloader = files.find((f) => f.name.toLowerCase().includes("bootloader") && f.name.toLowerCase().endsWith(".bin"));
-      const bootApp0 = files.find((f) => f.name.toLowerCase() === "boot_app0.bin");
-      const firmware = files.find((f) => {
+
+      if (pool.length === 0) return { hasFiles: false, isMerged: false, ignored: [] };
+
+      const bootloader = pool.find((f) => f.name.toLowerCase().includes("bootloader") && f.name.toLowerCase().endsWith(".bin"));
+      const bootApp0 = pool.find((f) => f.name.toLowerCase() === "boot_app0.bin");
+      const firmware = pool.find((f) => {
         const n = f.name.toLowerCase();
         return n.endsWith(".bin") && !n.includes("bootloader") && !n.includes("partitions") && !n.includes("merged") && !n.includes("_flashed") && n !== "boot_app0.bin";
       });
+      const usedSet = new Set([bootloader, bootApp0, firmware].filter(Boolean));
+      const ignored = pool.filter((f) => !usedSet.has(f)).map((f) => f.name);
       const allThree = Boolean(bootloader && bootApp0 && firmware);
-      return { hasFiles: allThree, isMerged: false, bootloader, bootApp0, firmware };
+      return { hasFiles: allThree, isMerged: false, bootloader, bootApp0, firmware, ignored };
     }
 
     function refreshPartitionUI() {
@@ -1148,27 +1155,28 @@
 
       if (flashPackagingMode === "simple") {
         if (custom.merged) {
-          el.simpleMergedSummary.textContent = `✔ Arquivo selecionado: ${custom.merged.name} (${(custom.merged.size / 1048576).toFixed(2)} MB — será gravado em 0x0)`;
+          let msg = `✔ Arquivo selecionado: ${custom.merged.name} (${(custom.merged.size / 1048576).toFixed(2)} MB — será gravado em 0x0)`;
+          if (custom.ignored && custom.ignored.length > 0) msg += ` | ℹ️ Ignorados: ${custom.ignored.length} arquivo(s)`;
+          el.simpleMergedSummary.textContent = msg;
         } else if (custom.mergedUrl) {
           el.simpleMergedSummary.textContent = `✔ Link configurado: ${custom.mergedUrl} (será baixado e gravado em 0x0)`;
         } else {
-          el.simpleMergedSummary.textContent = "Escolha um arquivo .merged.bin ou cole um link acima para liberar a gravação.";
+          el.simpleMergedSummary.textContent = "Escolha um arquivo .merged.bin (ou selecione os arquivos da pasta build/) ou cole um link acima.";
         }
-      } else if (el.fileCustomBins.files && el.fileCustomBins.files.length > 0) {
-        if (custom.isMerged) {
-          el.customBinsSummary.textContent = `✔ Binário unificado detectado: ${custom.merged.name} (será gravado em 0x0)`;
-        } else {
-          const parts = [];
-          if (custom.bootloader) parts.push(`✔ Bootloader: ${custom.bootloader.name}`);
-          else parts.push("❌ Falta *bootloader.bin");
-          if (custom.bootApp0) parts.push(`✔ boot_app0: ${custom.bootApp0.name}`);
-          else parts.push("❌ Falta boot_app0.bin");
-          if (custom.firmware) parts.push(`✔ Firmware: ${custom.firmware.name}`);
-          else parts.push("❌ Falta *.ino.bin");
-          el.customBinsSummary.textContent = parts.join(" | ");
+      } else if ((el.fileCustomBins.files && el.fileCustomBins.files.length > 0) || (el.fileSimpleMerged.files && el.fileSimpleMerged.files.length > 0)) {
+        const parts = [];
+        if (custom.bootloader) parts.push(`✔ Bootloader: ${custom.bootloader.name}`);
+        else parts.push("❌ Falta *bootloader.bin");
+        if (custom.bootApp0) parts.push(`✔ boot_app0: ${custom.bootApp0.name}`);
+        else parts.push("❌ Falta boot_app0.bin");
+        if (custom.firmware) parts.push(`✔ Firmware: ${custom.firmware.name}`);
+        else parts.push("❌ Falta *.ino.bin");
+        if (custom.ignored && custom.ignored.length > 0) {
+          parts.push(`ℹ️ Ignorados: ${custom.ignored.join(", ")}`);
         }
+        el.customBinsSummary.textContent = parts.join(" | ");
       } else {
-        el.customBinsSummary.textContent = "Selecione os 3 arquivos .bin acima para liberar a gravação.";
+        el.customBinsSummary.textContent = "Selecione os 3 arquivos .bin (ou todos da pasta build/) acima para liberar a gravação.";
       }
 
       const flashMb = parseInt(el.flashCapacitySelect.value, 10) || 4;
